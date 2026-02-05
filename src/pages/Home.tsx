@@ -102,9 +102,9 @@ export default function Home() {
               className="md:row-span-2 h-full"
             />
             <CategoryCard 
-              title="Indoor Plants" 
-              image="https://miaoda-site-img.s3cdn.medo.dev/images/KLing_d960a9a9-8a47-4a81-9ad8-f56f7907b840.jpg" 
-              link="/products?category=plants" 
+              title="Special Occasions" 
+              image="https://miaoda-site-img.s3cdn.medo.dev/images/KLing_6bbe1cd4-2103-4b1e-b55e-83ffbca65dd2.jpg" 
+              link="/products?category=occasions" 
             />
             <CategoryCard 
               title="Surprise Add-ons" 

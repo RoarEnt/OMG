@@ -16,8 +16,9 @@ const categories = [
   { name: 'All', slug: 'all' },
   { name: 'Flowers', slug: 'flower-arrangements' },
   { name: 'Hampers', slug: 'gift-hampers' },
-  { name: 'Plants', slug: 'plants' },
-  { name: 'Add-on Gifts', slug: 'add-on-gifts' },
+  { name: 'Occasions', slug: 'occasions' },
+  { name: 'Custom Orders', slug: 'custom-orders' },
+  { name: 'Add-ons', slug: 'add-on-gifts' },
 ];
 
 export default function Products() {
