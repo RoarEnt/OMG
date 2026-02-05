@@ -1,0 +1,204 @@
+import { cn } from "@/lib/utils";
+import { useState } from 'react';
+import { useParams, Link, useNavigate } from 'react-router-dom';
+import { 
+  Star, 
+  Truck, 
+  Calendar, 
+  ShieldCheck, 
+  ChevronRight, 
+  Minus, 
+  Plus, 
+  Heart,
+  Share2,
+  Flower
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Separator } from '@/components/ui/separator';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { mockProducts } from '@/data/mockProducts';
+import { useCart } from '@/contexts/CartContext';
+import { useToast } from '@/hooks/use-toast';
+
+export default function ProductDetail() {
+  const { slug } = useParams();
+  const navigate = useNavigate();
+  const { addToCart } = useCart();
+  const { toast } = useToast();
+  const [quantity, setQuantity] = useState(1);
+  const [activeImage, setActiveImage] = useState(0);
+
+  const product = mockProducts.find(p => p.slug === slug);
+
+  if (!product) {
+    return (
+      <div className="container py-20 text-center">
+        <h2 className="text-3xl font-bold mb-4">Product Not Found</h2>
+        <Button onClick={() => navigate('/products')}>Back to Shop</Button>
+      </div>
+    );
+  }
+
+  const handleAddToCart = () => {
+    addToCart(product, quantity);
+    toast({
+      title: "Added to Cart",
+      description: `${product.name} has been added to your shopping bag.`,
+    });
+  };
+
+  const images = [product.image, product.hoverImage || product.image, product.image];
+
+  return (
+    <div className="bg-background min-h-screen pb-20">
+      <div className="container py-8">
+        {/* Breadcrumbs */}
+        <div className="flex items-center gap-2 text-muted-foreground text-sm mb-10">
+          <Link to="/" className="hover:text-primary transition-colors">Home</Link>
+          <ChevronRight className="h-3 w-3" />
+          <Link to="/products" className="hover:text-primary transition-colors">Shop</Link>
+          <ChevronRight className="h-3 w-3" />
+          <span className="text-primary font-medium">{product.name}</span>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+          {/* Product Images */}
+          <div className="space-y-4">
+            <div className="aspect-[4/5] overflow-hidden rounded-xl bg-muted relative">
+              <img 
+                src={images[activeImage]} 
+                alt={product.name} 
+                className="h-full w-full object-cover transition-all duration-500"
+              />
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                className="absolute top-4 right-4 bg-white/80 backdrop-blur rounded-full hover:bg-white"
+              >
+                <Heart className="h-5 w-5" />
+              </Button>
+            </div>
+            <div className="grid grid-cols-3 gap-4">
+              {images.map((img, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => setActiveImage(idx)}
+                  className={cn(
+                    "aspect-square rounded-lg overflow-hidden border-2 transition-all",
+                    activeImage === idx ? "border-secondary" : "border-transparent opacity-60 hover:opacity-100"
+                  )}
+                >
+                  <img src={img} alt="" className="h-full w-full object-cover" />
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Product Info */}
+          <div className="flex flex-col">
+            <div className="mb-6">
+              <Badge variant="secondary" className="mb-4 bg-secondary/10 text-secondary border-none uppercase tracking-widest px-3">
+                {product.category.replace('-', ' ')}
+              </Badge>
+              <h1 className="text-4xl md:text-5xl font-bold text-primary mb-4 font-serif-luxury italic">
+                {product.name}
+              </h1>
+              <div className="flex items-center gap-4">
+                <div className="flex items-center text-yellow-500">
+                  {[1,2,3,4,5].map(i => <Star key={i} className="h-4 w-4 fill-current" />)}
+                  <span className="ml-2 text-sm font-bold text-primary">4.9</span>
+                </div>
+                <Separator orientation="vertical" className="h-4" />
+                <span className="text-sm text-muted-foreground">124 Reviews</span>
+                <Separator orientation="vertical" className="h-4" />
+                <span className="text-sm text-success flex items-center gap-1 font-medium">
+                  <ShieldCheck className="h-4 w-4" /> In Stock
+                </span>
+              </div>
+            </div>
+
+            <div className="mb-8">
+              <span className="text-4xl font-bold text-primary">${product.price.toFixed(2)}</span>
+              <p className="text-sm text-muted-foreground mt-1">Inclusive of all taxes & nationwide delivery</p>
+            </div>
+
+            <p className="text-lg text-muted-foreground leading-relaxed mb-8">
+              {product.description}
+            </p>
+
+            <ul className="space-y-3 mb-10">
+              {product.features?.map((feature, i) => (
+                <li key={i} className="flex items-center gap-3 text-sm text-primary font-medium">
+                  <Flower className="h-4 w-4 text-secondary" />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+
+            <div className="flex flex-col sm:flex-row gap-4 mb-10">
+              <div className="flex items-center border border-input rounded-full px-4 h-14 bg-background">
+                <button 
+                  onClick={() => setQuantity(q => Math.max(1, q - 1))}
+                  className="p-1 hover:text-secondary"
+                >
+                  <Minus className="h-4 w-4" />
+                </button>
+                <span className="w-12 text-center font-bold text-lg">{quantity}</span>
+                <button 
+                  onClick={() => setQuantity(q => q + 1)}
+                  className="p-1 hover:text-secondary"
+                >
+                  <Plus className="h-4 w-4" />
+                </button>
+              </div>
+              <Button 
+                size="lg" 
+                variant="secondary" className="flex-1 h-14 rounded-full text-lg font-bold"
+                onClick={handleAddToCart}
+              >
+                Add to Shopping Bag
+              </Button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4 mb-10">
+              <div className="p-4 rounded-xl border bg-accent/20 flex flex-col items-center text-center gap-2">
+                <Truck className="h-6 w-6 text-primary" />
+                <span className="text-xs font-bold uppercase tracking-wider">Same Day Delivery</span>
+                <span className="text-[10px] text-muted-foreground">Orders before 1PM</span>
+              </div>
+              <div className="p-4 rounded-xl border bg-accent/20 flex flex-col items-center text-center gap-2">
+                <Calendar className="h-6 w-6 text-primary" />
+                <span className="text-xs font-bold uppercase tracking-wider">Scheduled Slots</span>
+                <span className="text-[10px] text-muted-foreground">Pick your time</span>
+              </div>
+            </div>
+
+            <Tabs defaultValue="details" className="w-full">
+              <TabsList className="w-full justify-start border-b rounded-none h-12 bg-transparent p-0">
+                <TabsTrigger value="details" className="rounded-none border-b-2 border-transparent data-[state=active]:border-secondary bg-transparent data-[state=active]:bg-transparent">Details</TabsTrigger>
+                <TabsTrigger value="shipping" className="rounded-none border-b-2 border-transparent data-[state=active]:border-secondary bg-transparent data-[state=active]:bg-transparent">Shipping</TabsTrigger>
+                <TabsTrigger value="care" className="rounded-none border-b-2 border-transparent data-[state=active]:border-secondary bg-transparent data-[state=active]:bg-transparent">Care Guide</TabsTrigger>
+              </TabsList>
+              <TabsContent value="details" className="pt-6 text-sm text-muted-foreground leading-relaxed">
+                This exquisite arrangement features hand-selected blooms sourced from our premium growers. 
+                Our florists carefully arrange each stem to create a visual symphony of colors and textures. 
+                Perfect for anniversaries, birthdays, or just because.
+              </TabsContent>
+              <TabsContent value="shipping" className="pt-6 text-sm text-muted-foreground leading-relaxed">
+                We offer nationwide delivery across all major cities. Same-day delivery is available for orders placed 
+                before 1:00 PM local time. All arrangements are transported in climate-controlled vehicles 
+                to ensure maximum freshness upon arrival.
+              </TabsContent>
+              <TabsContent value="care" className="pt-6 text-sm text-muted-foreground leading-relaxed">
+                Keep your flowers in a cool, draft-free spot. Recut stems diagonally every 2 days and replace 
+                the water with fresh lukewarm water. Use the provided flower food to extend the life of your blooms.
+              </TabsContent>
+            </Tabs>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+

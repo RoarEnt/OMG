@@ -4,3 +4,37 @@ export interface Option {
   icon?: React.ComponentType<{ className?: string }>;
   withCount?: boolean;
 }
+
+export interface Product {
+  id: string;
+  name: string;
+  slug: string;
+  description: string;
+  price: number;
+  category: string;
+  image: string;
+  hoverImage?: string;
+  features?: string[];
+  isFeatured?: boolean;
+  stockStatus: 'in_stock' | 'out_of_stock';
+}
+
+export interface CartItem extends Product {
+  quantity: number;
+}
+
+export interface Order {
+  id?: string;
+  customerName: string;
+  customerEmail: string;
+  customerPhone: string;
+  items: CartItem[];
+  totalAmount: number;
+  paymentMethod: string;
+  deliveryOption: string;
+  deliveryDate: string;
+  deliveryTimeSlot?: string;
+  deliveryAddress: string;
+  status?: string;
+}
+
