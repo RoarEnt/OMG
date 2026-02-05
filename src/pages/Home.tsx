@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { mockProducts } from '@/data/mockProducts';
 import { cn } from '@/lib/utils';
+import { formatINR } from '@/lib/currency';
 
 export default function Home() {
   const featuredProducts = mockProducts.filter(p => p.isFeatured);
@@ -207,7 +208,7 @@ function ProductCard({ product }: { product: any }) {
           {product.description}
         </p>
         <div className="flex items-center justify-between mt-auto">
-          <span className="text-2xl font-bold text-primary">${product.price.toFixed(2)}</span>
+          <span className="text-2xl font-bold text-primary">{formatINR(product.price)}</span>
           <Button variant="outline" className="border-secondary text-secondary hover:bg-secondary hover:text-white rounded-full px-6">
             View Details
           </Button>

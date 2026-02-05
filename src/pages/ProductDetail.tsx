@@ -1,3 +1,4 @@
+import { formatINR } from "@/lib/currency";
 import { cn } from "@/lib/utils";
 import { useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
@@ -119,7 +120,7 @@ export default function ProductDetail() {
             </div>
 
             <div className="mb-8">
-              <span className="text-4xl font-bold text-primary">${product.price.toFixed(2)}</span>
+              <span className="text-4xl font-bold text-primary">{formatINR(product.price)}</span>
               <p className="text-sm text-muted-foreground mt-1">Inclusive of all taxes & nationwide delivery</p>
             </div>
 

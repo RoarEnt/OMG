@@ -1,3 +1,4 @@
+import { formatINR } from "@/lib/currency";
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
@@ -285,7 +286,7 @@ export default function Checkout() {
                       <div className="flex-1 flex flex-col justify-center">
                         <h4 className="font-bold text-sm text-primary leading-tight">{item.name}</h4>
                         <p className="text-xs text-muted-foreground mt-1">Qty: {item.quantity}</p>
-                        <p className="text-sm font-bold text-secondary mt-1">${(item.price * item.quantity).toFixed(2)}</p>
+                        <p className="text-sm font-bold text-secondary mt-1">{formatINR(item.price * item.quantity)}</p>
                       </div>
                     </div>
                   ))}
@@ -294,7 +295,7 @@ export default function Checkout() {
                 <div className="space-y-4 border-t pt-6">
                   <div className="flex justify-between text-muted-foreground">
                     <span>Subtotal</span>
-                    <span>${cartTotal.toFixed(2)}</span>
+                    <span>{formatINR(cartTotal)}</span>
                   </div>
                   <div className="flex justify-between text-muted-foreground">
                     <span>Shipping</span>
@@ -303,7 +304,7 @@ export default function Checkout() {
                   <Separator />
                   <div className="flex justify-between text-2xl font-bold text-primary">
                     <span>Total</span>
-                    <span>${cartTotal.toFixed(2)}</span>
+                    <span>{formatINR(cartTotal)}</span>
                   </div>
                 </div>
 

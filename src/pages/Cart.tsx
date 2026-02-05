@@ -1,3 +1,4 @@
+import { formatINR } from "@/lib/currency";
 import { Link } from 'react-router-dom';
 import { Trash2, Minus, Plus, ShoppingBag, ArrowLeft, Truck, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -70,7 +71,7 @@ export default function Cart() {
                           <Plus className="h-3 w-3" />
                         </button>
                       </div>
-                      <span className="text-lg font-bold text-primary">${(item.price * item.quantity).toFixed(2)}</span>
+                      <span className="text-lg font-bold text-primary">{formatINR(item.price * item.quantity)}</span>
                     </div>
                   </div>
                 </div>
@@ -91,7 +92,7 @@ export default function Cart() {
               <div className="space-y-4 mb-8">
                 <div className="flex justify-between text-white/70">
                   <span>Subtotal</span>
-                  <span>${cartTotal.toFixed(2)}</span>
+                  <span>{formatINR(cartTotal)}</span>
                 </div>
                 <div className="flex justify-between text-white/70">
                   <span>Shipping</span>
@@ -99,12 +100,12 @@ export default function Cart() {
                 </div>
                 <div className="flex justify-between text-white/70">
                   <span>Estimated Tax</span>
-                  <span>$0.00</span>
+                  <span>₹0</span>
                 </div>
                 <Separator className="bg-white/10" />
                 <div className="flex justify-between text-xl font-bold">
                   <span>Total</span>
-                  <span className="text-secondary">${cartTotal.toFixed(2)}</span>
+                  <span className="text-secondary">{formatINR(cartTotal)}</span>
                 </div>
               </div>
 

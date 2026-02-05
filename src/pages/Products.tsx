@@ -1,3 +1,4 @@
+import { formatINR } from "@/lib/currency";
 import { useState, useMemo } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { Filter, Star, ChevronRight, SlidersHorizontal } from 'lucide-react';
@@ -154,7 +155,7 @@ function ProductCard({ product }: { product: any }) {
           <span className="text-[10px] text-muted-foreground font-bold ml-1">(42 Reviews)</span>
         </div>
         <div className="mt-auto flex items-center justify-between">
-          <span className="text-xl font-bold text-primary">${product.price.toFixed(2)}</span>
+          <span className="text-xl font-bold text-primary">{formatINR(product.price)}</span>
           <span className="text-xs text-muted-foreground italic">Free Delivery</span>
         </div>
       </div>
