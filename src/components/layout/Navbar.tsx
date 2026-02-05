@@ -124,23 +124,28 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Category Bar */}
-      <div className="border-t border-border bg-muted/30">
+      {/* Category Bar - Horizontally Scrollable */}
+      <div className="border-t border-border bg-white">
         <div className="container">
-          <div className="hidden lg:flex items-center justify-center gap-8 py-3">
-            {navItems.map((item) => (
-              <Link
-                key={item.name}
-                to={item.href}
-                className={cn(
-                  "text-sm font-medium transition-colors hover:text-secondary relative group",
-                  location.pathname + location.search === item.href ? "text-secondary" : "text-foreground/80"
-                )}
-              >
-                {item.name}
-                <span className="absolute -bottom-3 left-0 w-0 h-0.5 bg-secondary transition-all group-hover:w-full" />
-              </Link>
-            ))}
+          <div className="relative">
+            <div className="hidden lg:flex items-center gap-8 py-4 overflow-x-auto scrollbar-hide scroll-smooth">
+              {navItems.map((item) => (
+                <Link
+                  key={item.name}
+                  to={item.href}
+                  className={cn(
+                    "text-base font-medium transition-all duration-300 hover:text-secondary relative group whitespace-nowrap flex-shrink-0 px-2",
+                    location.pathname + location.search === item.href ? "text-secondary" : "text-foreground/80"
+                  )}
+                >
+                  {item.name}
+                  <span className={cn(
+                    "absolute -bottom-4 left-0 h-0.5 bg-secondary transition-all duration-300",
+                    location.pathname + location.search === item.href ? "w-full" : "w-0 group-hover:w-full"
+                  )} />
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </div>

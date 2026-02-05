@@ -10,9 +10,9 @@ export default function Home() {
   const featuredProducts = mockProducts.filter(p => p.isFeatured);
 
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col bg-white">
       {/* Hero Section */}
-      <section className="relative h-[85vh] w-full overflow-hidden">
+      <section className="relative h-[90vh] w-full overflow-hidden animate-fade-in">
         <div className="absolute inset-0">
           <img
             src="https://miaoda-site-img.s3cdn.medo.dev/images/KLing_1820e6cd-672c-474f-a014-772dcd375172.jpg"
@@ -23,25 +23,25 @@ export default function Home() {
         </div>
         
         <div className="container relative flex h-full items-center">
-          <div className="max-w-2xl space-y-8">
-            <div className="inline-flex items-center gap-2 rounded-full border border-secondary/30 bg-secondary/10 px-4 py-1.5 text-sm font-medium text-secondary">
-              <Sparkles className="h-4 w-4" />
+          <div className="max-w-2xl space-y-10 animate-slide-up">
+            <div className="inline-flex items-center gap-2 rounded-full border border-secondary/30 bg-secondary/10 px-5 py-2 text-base font-medium text-secondary">
+              <Sparkles className="h-5 w-5" />
               <span>Premium Floral Concierge</span>
             </div>
-            <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-white leading-[1.1]">
-              Elevating the Art of <span className="gradient-text">Giving</span>
+            <h1 className="text-6xl md:text-7xl font-bold tracking-tight text-white leading-[1.1]">
+              Elevating the Art of <span className="gradient-text bg-gradient-to-r from-secondary to-yellow-300 bg-clip-text text-transparent">Giving</span>
             </h1>
-            <p className="text-xl text-white/80 max-w-lg leading-relaxed">
+            <p className="text-xl md:text-2xl text-white/90 max-w-lg leading-relaxed">
               Exquisite bouquets, curated hampers, and bespoke surprise services for life's most precious moments.
             </p>
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-wrap gap-6 pt-4">
               <Link to="/products">
-                <Button size="lg" variant="secondary" className="h-14 px-8 text-lg">
+                <Button size="lg" variant="secondary" className="h-16 px-10 text-lg font-semibold hover-lift">
                   Shop Collection
                 </Button>
               </Link>
               <Link to="/surprise-services">
-                <Button size="lg" variant="outline" className="h-14 px-8 text-lg text-secondary border-secondary/30 hover:bg-secondary/10">
+                <Button size="lg" variant="outline" className="h-16 px-10 text-lg font-semibold text-white border-white/30 hover:bg-white/10">
                   Plan a Surprise
                 </Button>
               </Link>
@@ -51,41 +51,41 @@ export default function Home() {
       </section>
 
       {/* Services Stats */}
-      <section className="bg-primary py-12 border-y border-secondary/20">
-        <div className="container grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-white">
-          <div className="space-y-2">
-            <Truck className="h-8 w-8 mx-auto text-secondary" />
-            <h3 className="font-semibold">Same-Day Delivery</h3>
-            <p className="text-xs text-white/60">Available in Select Cities</p>
+      <section className="bg-primary py-16 border-y border-secondary/20">
+        <div className="container grid grid-cols-2 md:grid-cols-4 gap-12 text-center text-white">
+          <div className="space-y-3 animate-scale-in">
+            <Truck className="h-10 w-10 mx-auto text-secondary" />
+            <h3 className="text-lg font-semibold">Same-Day Delivery</h3>
+            <p className="text-sm text-white/70">Available in Select Cities</p>
           </div>
-          <div className="space-y-2">
-            <Calendar className="h-8 w-8 mx-auto text-secondary" />
-            <h3 className="font-semibold">Scheduled Slots</h3>
-            <p className="text-xs text-white/60">Choose Your Perfect Time</p>
+          <div className="space-y-3 animate-scale-in" style={{ animationDelay: '0.1s' }}>
+            <Calendar className="h-10 w-10 mx-auto text-secondary" />
+            <h3 className="text-lg font-semibold">Scheduled Slots</h3>
+            <p className="text-sm text-white/70">Choose Your Perfect Time</p>
           </div>
-          <div className="space-y-2">
-            <Sparkles className="h-8 w-8 mx-auto text-secondary" />
-            <h3 className="font-semibold">Nationwide Shipping</h3>
-            <p className="text-xs text-white/60">Freshness Guaranteed</p>
+          <div className="space-y-3 animate-scale-in" style={{ animationDelay: '0.2s' }}>
+            <Sparkles className="h-10 w-10 mx-auto text-secondary" />
+            <h3 className="text-lg font-semibold">Nationwide Shipping</h3>
+            <p className="text-sm text-white/70">Freshness Guaranteed</p>
           </div>
-          <div className="space-y-2">
-            <Clock className="h-8 w-8 mx-auto text-secondary" />
-            <h3 className="font-semibold">24/7 Concierge</h3>
-            <p className="text-xs text-white/60">Expert Floral Support</p>
+          <div className="space-y-3 animate-scale-in" style={{ animationDelay: '0.3s' }}>
+            <Clock className="h-10 w-10 mx-auto text-secondary" />
+            <h3 className="text-lg font-semibold">24/7 Concierge</h3>
+            <p className="text-sm text-white/70">Expert Floral Support</p>
           </div>
         </div>
       </section>
 
       {/* Categories Section */}
-      <section className="py-24 bg-background">
+      <section className="py-28 bg-white">
         <div className="container">
-          <div className="flex justify-between items-end mb-12">
-            <div>
-              <h2 className="text-3xl font-bold tracking-tight text-primary mb-2">Explore Our Collections</h2>
-              <p className="text-muted-foreground">Handcrafted for every sentiment</p>
+          <div className="flex justify-between items-end mb-16">
+            <div className="space-y-3">
+              <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-primary">Explore Our Collections</h2>
+              <p className="text-lg text-muted-foreground">Handcrafted for every sentiment</p>
             </div>
-            <Link to="/products" className="text-secondary font-semibold flex items-center gap-2 hover:underline">
-              View All <ArrowRight className="h-4 w-4" />
+            <Link to="/products" className="text-secondary text-lg font-semibold flex items-center gap-2 hover:underline hover:gap-3 transition-all">
+              View All <ArrowRight className="h-5 w-5" />
             </Link>
           </div>
           
@@ -123,34 +123,36 @@ export default function Home() {
       </section>
 
       {/* Featured Products */}
-      <section className="py-24 bg-accent/30">
-        <div className="container text-center mb-16">
-          <h2 className="text-4xl font-bold tracking-tight text-primary mb-4 italic font-serif-luxury">Featured Arrangements</h2>
-          <div className="h-1 w-24 bg-secondary mx-auto mb-8" />
-          <p className="text-muted-foreground max-w-2xl mx-auto">
+      <section className="py-28 bg-muted/20">
+        <div className="container text-center mb-20 space-y-4">
+          <h2 className="text-5xl md:text-6xl font-bold tracking-tight text-primary">Featured Arrangements</h2>
+          <div className="h-1 w-32 bg-secondary mx-auto" />
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             Our master florists' pick of the season. Each arrangement is a unique masterpiece.
           </p>
         </div>
 
-        <div className="container grid grid-cols-1 md:grid-cols-3 gap-10">
-          {featuredProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
+        <div className="container grid grid-cols-1 md:grid-cols-3 gap-12">
+          {featuredProducts.map((product, index) => (
+            <div key={product.id} className="animate-slide-up" style={{ animationDelay: `${index * 0.1}s` }}>
+              <ProductCard product={product} />
+            </div>
           ))}
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="py-24 bg-primary text-white overflow-hidden relative">
+      <section className="py-28 bg-primary text-white overflow-hidden relative">
         <div className="absolute top-0 right-0 w-1/3 h-full opacity-10 pointer-events-none">
           <FlowerPattern />
         </div>
-        <div className="container text-center relative z-10">
-          <h2 className="text-4xl font-bold mb-8">Planning a Special Moment?</h2>
-          <p className="text-xl text-white/70 mb-10 max-w-2xl mx-auto">
+        <div className="container text-center relative z-10 space-y-8">
+          <h2 className="text-5xl md:text-6xl font-bold">Planning a Special Moment?</h2>
+          <p className="text-xl md:text-2xl text-white/80 max-w-3xl mx-auto leading-relaxed">
             Let our event specialists handle the details. From proposal surprises to gala floral decor, we make it unforgettable.
           </p>
           <Link to="/surprise-services">
-            <Button size="lg" variant="secondary" className="px-10 h-16 text-lg font-bold">
+            <Button size="lg" variant="secondary" className="px-12 h-16 text-lg font-semibold hover-lift mt-6">
               Speak to a Consultant
             </Button>
           </Link>
@@ -162,18 +164,19 @@ export default function Home() {
 
 function CategoryCard({ title, image, link, className }: { title: string; image: string; link: string; className?: string }) {
   return (
-    <Link to={link} className={cn("group relative overflow-hidden rounded-lg aspect-[4/3]", className)}>
+    <Link to={link} className={cn("group relative overflow-hidden rounded-xl aspect-[4/3] hover-lift luxury-shadow", className)}>
       <img 
         src={image} 
         alt={title} 
         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" 
       />
-      <div className="absolute inset-0 bg-black/30 transition-colors group-hover:bg-black/50" />
-      <div className="absolute bottom-6 left-6 text-white">
-        <h3 className="text-2xl font-bold">{title}</h3>
-        <p className="text-sm text-white/80 flex items-center gap-1 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">
-          Explore <ArrowRight className="h-3 w-3" />
-        </p>
+      <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/30 to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 p-8">
+        <h3 className="text-3xl font-bold text-white mb-2 group-hover:text-secondary transition-colors">{title}</h3>
+        <div className="flex items-center text-white/90 group-hover:text-secondary transition-colors">
+          <span className="text-base font-medium">Explore Collection</span>
+          <ArrowRight className="h-5 w-5 ml-2 transform group-hover:translate-x-2 transition-transform" />
+        </div>
       </div>
     </Link>
   );
@@ -181,7 +184,7 @@ function CategoryCard({ title, image, link, className }: { title: string; image:
 
 function ProductCard({ product }: { product: any }) {
   return (
-    <div className="group relative bg-white luxury-shadow rounded-lg overflow-hidden flex flex-col h-full">
+    <div className="group relative bg-white luxury-shadow hover-lift rounded-xl overflow-hidden flex flex-col h-full transition-all duration-300">
       <Link to={`/product/${product.slug}`} className="relative block aspect-square overflow-hidden">
         <img 
           src={product.image} 
@@ -189,27 +192,27 @@ function ProductCard({ product }: { product: any }) {
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" 
         />
         {product.isFeatured && (
-          <div className="absolute top-4 right-4 bg-secondary text-white px-3 py-1 text-xs font-bold uppercase tracking-widest rounded-full">
+          <div className="absolute top-4 right-4 bg-secondary text-white px-4 py-1.5 text-xs font-bold uppercase tracking-widest rounded-full shadow-lg">
             Featured
           </div>
         )}
       </Link>
-      <div className="p-6 flex flex-col flex-1">
-        <div className="flex justify-between items-start mb-2">
+      <div className="p-8 flex flex-col flex-1">
+        <div className="flex justify-between items-start mb-3">
           <Link to={`/product/${product.slug}`} className="hover:text-secondary transition-colors">
-            <h3 className="text-xl font-bold text-primary">{product.name}</h3>
+            <h3 className="text-2xl font-bold text-primary">{product.name}</h3>
           </Link>
           <div className="flex items-center text-yellow-500">
-            <Star className="h-4 w-4 fill-current" />
-            <span className="text-sm font-bold ml-1 text-muted-foreground">4.9</span>
+            <Star className="h-5 w-5 fill-current" />
+            <span className="text-base font-bold ml-1 text-muted-foreground">4.9</span>
           </div>
         </div>
-        <p className="text-sm text-muted-foreground line-clamp-2 mb-6 flex-1">
+        <p className="text-base text-muted-foreground line-clamp-2 mb-8 flex-1 leading-relaxed">
           {product.description}
         </p>
         <div className="flex items-center justify-between mt-auto">
-          <span className="text-2xl font-bold text-primary">{formatINR(product.price)}</span>
-          <Button variant="outline" className="border-secondary text-secondary hover:bg-secondary hover:text-white rounded-full px-6">
+          <span className="text-3xl font-bold text-primary">{formatINR(product.price)}</span>
+          <Button variant="outline" className="border-secondary text-secondary hover:bg-secondary hover:text-white rounded-full px-8 py-6 text-base font-semibold transition-all">
             View Details
           </Button>
         </div>
