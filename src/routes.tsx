@@ -4,6 +4,8 @@ import ProductDetail from './pages/ProductDetail';
 import Cart from './pages/Cart';
 import Checkout from './pages/Checkout';
 import SurpriseServices from './pages/SurpriseServices';
+import Wishlist from './pages/Wishlist';
+import Login from './pages/Login';
 import NotFound from './pages/NotFound';
 import type { ReactNode } from 'react';
 
@@ -43,6 +45,21 @@ const routes: RouteConfig[] = [
     name: 'Surprise Services',
     path: '/surprise-services',
     element: <SurpriseServices />
+  },
+  {
+    name: 'Wishlist',
+    path: '/wishlist',
+    element: <Wishlist />
+  },
+  {
+    name: 'Login',
+    path: '/login',
+    element: <Login />
+  },
+  {
+    name: 'Sign Up',
+    path: '/signup',
+    element: <Login />
   },
   {
     name: 'Not Found',

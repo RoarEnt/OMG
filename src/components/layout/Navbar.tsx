@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ShoppingCart, Menu, Search, Heart, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -23,9 +23,23 @@ const navItems = [
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
   const [isLoggedIn] = useState(false); // TODO: Connect to auth context
   const location = useLocation();
+  const navigate = useNavigate();
   const { cartCount } = useCart();
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      navigate(`/products?search=${encodeURIComponent(searchQuery)}`);
+      setSearchQuery('');
+    }
+  };
+
+  const handleProfileClick = () => {
+    navigate('/login');
+  };
 
   return (
     <nav className="sticky top-0 z-50 w-full bg-background border-b border-border shadow-sm">
@@ -41,19 +55,25 @@ export default function Navbar() {
           </Link>
 
           <div className="hidden lg:flex items-center relative">
-            <Search className="absolute left-3 h-4 w-4 text-muted-foreground" />
-            <input
-              type="search"
-              placeholder="Search for flowers, cakes, gifts..."
-              className="h-10 w-80 rounded-full border border-input bg-background text-foreground pl-10 pr-4 text-sm focus:outline-none focus:ring-2 focus:ring-secondary"
-            />
+            <form onSubmit={handleSearch} className="relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <input
+                type="search"
+                placeholder="Search for flowers, gifts..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="h-10 w-80 rounded-full border border-input bg-background text-foreground pl-10 pr-4 text-sm focus:outline-none focus:ring-2 focus:ring-secondary"
+              />
+            </form>
           </div>
         </div>
 
         <div className="flex items-center gap-4">
-          <Button variant="ghost" size="icon" className="text-foreground hover:text-secondary">
-            <Heart className="h-5 w-5" />
-          </Button>
+          <Link to="/wishlist">
+            <Button variant="ghost" size="icon" className="text-foreground hover:text-secondary">
+              <Heart className="h-5 w-5" />
+            </Button>
+          </Link>
 
           <Link to="/cart">
             <Button variant="ghost" size="icon" className="relative text-foreground hover:text-secondary">
@@ -67,38 +87,36 @@ export default function Navbar() {
           </Link>
 
           {/* Profile Dropdown */}
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="text-foreground hover:text-secondary">
-                <User className="h-5 w-5" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-48">
-              {!isLoggedIn ? (
-                <>
-                  <DropdownMenuItem>
-                    <Link to="/login" className="w-full">Login</Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem>
-                    <Link to="/signup" className="w-full">Sign Up</Link>
-                  </DropdownMenuItem>
-                </>
-              ) : (
-                <>
-                  <DropdownMenuItem>
-                    <Link to="/profile" className="w-full">My Profile</Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem>
-                    <Link to="/orders" className="w-full">My Orders</Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem className="text-destructive">
-                    Logout
-                  </DropdownMenuItem>
-                </>
-              )}
-            </DropdownMenuContent>
-          </DropdownMenu>
+          {!isLoggedIn ? (
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              className="text-foreground hover:text-secondary"
+              onClick={handleProfileClick}
+            >
+              <User className="h-5 w-5" />
+            </Button>
+          ) : (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className="text-foreground hover:text-secondary">
+                  <User className="h-5 w-5" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-48">
+                <DropdownMenuItem>
+                  <Link to="/profile" className="w-full">My Profile</Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <Link to="/orders" className="w-full">My Orders</Link>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem className="text-destructive">
+                  Logout
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
 
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild className="lg:hidden">

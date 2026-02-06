@@ -18,7 +18,6 @@ const categories = [
   { name: "Oh My Love's", slug: 'gift-hampers' },
   { name: "Oh My Celebration's", slug: 'occasions' },
   { name: "Oh My Customisation's", slug: 'custom-orders' },
-  { name: 'Add-ons', slug: 'add-on-gifts' },
 ];
 
 export default function Products() {

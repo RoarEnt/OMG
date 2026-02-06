@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { 
   Sparkles, 
@@ -14,8 +15,80 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import { useToast } from '@/hooks/use-toast';
 
 export default function SurpriseServices() {
+  const { toast } = useToast();
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    eventType: 'Proposal Surprise',
+    message: ''
+  });
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const validateForm = () => {
+    const newErrors: Record<string, string> = {};
+
+    if (!formData.name.trim()) {
+      newErrors.name = 'Name is required';
+    }
+
+    if (!formData.email.trim()) {
+      newErrors.email = 'Email is required';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      newErrors.email = 'Please enter a valid email address';
+    }
+
+    if (!formData.message.trim()) {
+      newErrors.message = 'Please tell us about your event';
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!validateForm()) {
+      toast({
+        title: "Validation Error",
+        description: "Please fill in all required fields correctly.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    // Simulate API call
+    setTimeout(() => {
+      toast({
+        title: "Inquiry Submitted!",
+        description: "Our event specialist will contact you within 24 hours.",
+      });
+      
+      // Reset form
+      setFormData({
+        name: '',
+        email: '',
+        eventType: 'Proposal Surprise',
+        message: ''
+      });
+      setErrors({});
+      setIsSubmitting(false);
+    }, 1000);
+  };
+
+  const handleChange = (field: string, value: string) => {
+    setFormData(prev => ({ ...prev, [field]: value }));
+    // Clear error when user starts typing
+    if (errors[field]) {
+      setErrors(prev => ({ ...prev, [field]: '' }));
+    }
+  };
   return (
     <div className="flex flex-col min-h-screen bg-background">
       {/* Hero */}
@@ -28,7 +101,7 @@ export default function SurpriseServices() {
           />
         </div>
         <div className="container relative z-10 text-center">
-          <Badge className="bg-secondary text-primary font-bold px-4 py-1 mb-6">Concierge Service</Badge>
+          <Badge className="bg-secondary text-primary font-bold px-4 py-1 mb-6">Event Service</Badge>
           <h1 className="text-5xl md:text-7xl font-bold font-serif-luxury italic mb-6">Mastering the Art of <span className="gradient-text">Surprise</span></h1>
           <p className="text-xl text-white/80 max-w-2xl mx-auto leading-relaxed">
             From intimate proposals to grand celebrations, we design and coordinate unforgettable moments that take their breath away.
@@ -87,7 +160,7 @@ export default function SurpriseServices() {
                 <ProcessStep 
                   number="01" 
                   title="The Consultation" 
-                  description="Share your vision with our concierge team. We listen to your story and understand the sentiment you want to convey." 
+                  description="Share your vision with our event team. We listen to your story and understand the sentiment you want to convey." 
                 />
                 <ProcessStep 
                   number="02" 
@@ -115,13 +188,13 @@ export default function SurpriseServices() {
       </section>
 
       {/* Contact Form */}
-      <section className="py-24 bg-accent/20">
+      <section className="py-24 bg-white">
         <div className="container max-w-4xl">
           <div className="bg-white luxury-shadow rounded-3xl overflow-hidden border">
             <div className="grid grid-cols-1 md:grid-cols-2">
               <div className="p-12 bg-primary text-white space-y-8">
-                <h3 className="text-3xl font-bold font-serif-luxury italic">Start Your Journey</h3>
-                <p className="text-white/70">Fill out the form and a dedicated event concierge will contact you within 24 hours.</p>
+                <h3 className="text-3xl font-bold">Start Your Journey</h3>
+                <p className="text-white/70">Fill out the form and a dedicated event specialist will contact you within 24 hours.</p>
                 
                 <div className="space-y-6">
                   <div className="flex items-center gap-4">
@@ -138,19 +211,43 @@ export default function SurpriseServices() {
                   </div>
                 </div>
               </div>
-              <div className="p-12 space-y-6">
-                <div className="grid grid-cols-1 gap-4">
+              <div className="p-12 bg-white">
+                <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="space-y-2">
-                    <Label htmlFor="ev-name">Your Name</Label>
-                    <Input id="ev-name" placeholder="Enter your name" className="h-12" />
+                    <label htmlFor="ev-name" className="text-sm font-medium text-foreground">
+                      Your Name <span className="text-destructive">*</span>
+                    </label>
+                    <Input 
+                      id="ev-name" 
+                      placeholder="Enter your name" 
+                      className={cn("h-12", errors.name && "border-destructive")}
+                      value={formData.name}
+                      onChange={(e) => handleChange('name', e.target.value)}
+                    />
+                    {errors.name && <p className="text-sm text-destructive">{errors.name}</p>}
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="ev-email">Email Address</Label>
-                    <Input id="ev-email" type="email" placeholder="Enter your email" className="h-12" />
+                    <label htmlFor="ev-email" className="text-sm font-medium text-foreground">
+                      Email Address <span className="text-destructive">*</span>
+                    </label>
+                    <Input 
+                      id="ev-email" 
+                      type="email" 
+                      placeholder="Enter your email" 
+                      className={cn("h-12", errors.email && "border-destructive")}
+                      value={formData.email}
+                      onChange={(e) => handleChange('email', e.target.value)}
+                    />
+                    {errors.email && <p className="text-sm text-destructive">{errors.email}</p>}
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="ev-type">Event Type</Label>
-                    <select id="ev-type" className="w-full h-12 rounded-md border border-input bg-background px-3 text-sm outline-none focus:ring-1 focus:ring-secondary">
+                    <label htmlFor="ev-type" className="text-sm font-medium text-foreground">Event Type</label>
+                    <select 
+                      id="ev-type" 
+                      className="w-full h-12 rounded-md border border-input bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-secondary"
+                      value={formData.eventType}
+                      onChange={(e) => handleChange('eventType', e.target.value)}
+                    >
                       <option>Proposal Surprise</option>
                       <option>Birthday Celebration</option>
                       <option>Anniversary Dinner</option>
@@ -159,13 +256,27 @@ export default function SurpriseServices() {
                     </select>
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="ev-msg">Tell us more</Label>
-                    <Textarea id="ev-msg" placeholder="Tell us about your dream surprise..." className="min-h-[100px]" />
+                    <label htmlFor="ev-msg" className="text-sm font-medium text-foreground">
+                      Tell us more <span className="text-destructive">*</span>
+                    </label>
+                    <Textarea 
+                      id="ev-msg" 
+                      placeholder="Tell us about your dream surprise..." 
+                      className={cn("min-h-[100px]", errors.message && "border-destructive")}
+                      value={formData.message}
+                      onChange={(e) => handleChange('message', e.target.value)}
+                    />
+                    {errors.message && <p className="text-sm text-destructive">{errors.message}</p>}
                   </div>
-                  <Button variant="secondary" className="w-full h-14 font-bold text-lg rounded-full mt-4">
-                    Inquire Now
+                  <Button 
+                    type="submit"
+                    variant="secondary" 
+                    className="w-full h-14 font-bold text-lg rounded-full mt-4"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? 'Submitting...' : 'Inquire Now'}
                   </Button>
-                </div>
+                </form>
               </div>
             </div>
           </div>

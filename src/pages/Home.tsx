@@ -147,7 +147,7 @@ export default function Home() {
             >
               {featuredProducts.map((product) => (
                 <div key={product.id} className="w-full flex-shrink-0 px-4">
-                  <div className="max-w-xl mx-auto">
+                  <div className="max-w-md mx-auto">
                     <ProductCard product={product} />
                   </div>
                 </div>

@@ -2,88 +2,47 @@
 
 ## Plan
 - [x] Step 1: Initialize Database and Theme
-  - [x] Initialize Supabase tables for products and orders
-  - [x] Set up luxury theme in index.css
 - [x] Step 2: Core Infrastructure
-  - [x] Create shared layout components (Navbar, Footer, Layout)
-  - [x] Configure routes in routes.tsx
 - [x] Step 3: Product Management
-  - [x] Create Product context/state
-  - [x] Implement Products Listing page with categories and filters
-  - [x] Implement Product Detail page
 - [x] Step 4: Shopping Experience
-  - [x] Implement Cart context and page
-  - [x] Implement Checkout page with delivery options and payment methods
 - [x] Step 5: Specialized Services
-  - [x] Implement Surprise Event Services page
 - [x] Step 6: Home Page & Polish
-  - [x] Build Hero section and featured categories on Home page
-  - [x] Conduct image searches for luxury floral content
-  - [x] Final UI/UX refinements and linting
 - [x] Step 7: Currency Conversion to INR
-  - [x] Create Edge Function for exchange rate API
-  - [x] Convert all product prices to Indian Rupees
-  - [x] Update currency formatting throughout the app
 - [x] Step 8: Final Rebranding & White Theme
-  - [x] Update brand name to "OMG (Oh My Gudness)"
-  - [x] Replace logo with new image
-  - [x] Update color theme to White background with Black text and Gold accents
-  - [x] Update category navigation
-  - [x] Add profile/user dropdown menu with Login/Signup options
-  - [x] Update contact information (Phone: +91 8147736396, Email: info@ohmygudness.in)
-  - [x] Completely remove Plants category from all pages and navigation
 - [x] Step 9: UI/UX Enhancement & Polish
-  - [x] Enhanced typography with larger, more readable fonts
-  - [x] Improved spacing and padding across all sections
-  - [x] Horizontal scrollable category bar in navigation
-  - [x] Added smooth animations (fade-in, slide-up, scale-in, hover-lift)
-  - [x] Expanded product catalog with 18 total products
-  - [x] Enhanced card designs with luxury shadows and hover effects
-  - [x] Improved responsive design and layout consistency
 - [x] Step 10: Category Branding Update
-  - [x] Renamed all categories with "Oh My" branding
-  - [x] Updated Navbar navigation items
-  - [x] Updated Products page category filters
-  - [x] Updated Home page category cards
-  - [x] Updated Footer quick links
 - [x] Step 11: Content & Feature Refinements
-  - [x] Updated logo to new OMG design with larger size
-  - [x] Removed "Returns & Refunds" and "Contact Us" from Customer Care section
-  - [x] Removed "Add-ons" category from navigation
-  - [x] Removed "Nationwide Shipping" feature
-  - [x] Changed "Shop Collection" to "Shop Collection's"
-  - [x] Changed "24/7 Concierge" to "24/7 Support"
-  - [x] Updated delivery location from "Pan India" to "Bangalore, Karnataka"
-  - [x] Fixed category grid layout to 2x2 without overlap
-  - [x] Removed "Surprise Add-ons" category card
-  - [x] Implemented auto-carousel for featured products (5-second auto-advance)
 - [x] Step 12: Visual Refinements & Simplification
-  - [x] Updated to transparent logo (file-9g120cd0i5fk.png) with proper alignment
-  - [x] Reduced featured arrangements carousel image size by 50% (max-w-2xl to max-w-xl)
-  - [x] Replaced "Premium Floral Concierge" with "Premium Floral Service"
-  - [x] Removed dark gradient mask from hero section for fresh, elegant look
-  - [x] Added subtle white overlay (bg-white/10) and backdrop blur to badge
-  - [x] Enhanced text readability with drop shadows instead of dark overlay
+- [x] Step 13: Functionality Enhancements
+  - [x] Implemented functional search bar with form submission and navigation
+  - [x] Made wishlist button functional with link to wishlist page
+  - [x] Profile icon now navigates directly to login page when not logged in
+  - [x] Further reduced featured arrangements size (max-w-md)
+  - [x] Added comprehensive form validation to Surprise Services form
+  - [x] Made "Inquire Now" button functional with submit handler
+  - [x] Changed form background from grey to white
+  - [x] Removed add-ons category from Products page
+  - [x] Created Wishlist page with empty state
+  - [x] Created Login page with validation
+  - [x] Added routes for wishlist and login pages
+  - [x] Replaced all "concierge" references with simpler terms
 
 ## Notes
-- **Final Theme**: Pure white background (#FFFFFF), Black text (#000000), Gold accents (#D4AF37), Royal Blue accent (#002366)
-- **Logo**: https://miaoda-conversation-file.s3cdn.medo.dev/user-9f5q10y1rcao/conv-9f5q2s385ibk/20260206/file-9g120cd0i5fk.png (transparent PNG, h-12 in Navbar, h-14 in Footer)
-- **Key features**: Luxury feel, specific delivery slots, event planning, premium white theme
-- **Currency**: All prices in Indian Rupees (INR) with proper formatting
-- **Contact**: Phone +91 8147736396, Email info@ohmygudness.in
-- **Service Area**: Bangalore, Karnataka (not Pan India)
+- **Final Theme**: Pure white background (#FFFFFF), Black text (#000000), Gold accents (#D4AF37)
+- **Logo**: Transparent PNG (file-9g120cd0i5fk.png), h-12 in Navbar, h-14 in Footer
+- **Service Area**: Bangalore, Karnataka
 - **Branded Categories**: 
   - Oh My Bloom's (Flowers)
   - Oh My Love's (Hampers)
   - Oh My Feel's (Events & Surprise)
   - Oh My Celebration's (Occasions)
   - Oh My Customisation's (Custom Orders)
-- **Navigation**: Horizontal scrollable category bar, profile dropdown with auth options
-- **Product Count**: 18 products across all categories
-- **Animations**: Smooth transitions, hover effects, entrance animations on scroll
-- **Typography**: Enhanced font sizes - H1: 5xl-6xl, H2: 4xl-5xl, H3: 3xl-4xl, Body: base-lg
-- **Featured Products**: Auto-carousel with 5-second intervals, manual navigation arrows, dot indicators, 50% reduced size (max-w-xl)
-- **Category Layout**: Clean 2x2 grid (Oh My Bloom's, Oh My Love's, Oh My Celebration's, Oh My Feel's)
-- **Services**: Same-Day Delivery, Scheduled Slots, 24/7 Support (removed Nationwide Shipping)
-- **Customer Care**: Delivery Info, FAQ only (removed Returns & Refunds, Contact Us)
-- **Hero Section**: Clean, fresh look with minimal overlay, text drop shadows for readability, "Premium Floral Service" badge
+- **Featured Products**: Auto-carousel, 5-second intervals, max-w-md size
+- **Services**: Same-Day Delivery, Scheduled Slots, 24/7 Support
+- **Customer Care**: Delivery Info, FAQ only
+- **Hero Section**: Clean look with minimal overlay, "Premium Floral Service" badge
+- **Search**: Functional search bar navigates to products page with query
+- **Wishlist**: Functional link, dedicated page with empty state
+- **Authentication**: Profile icon navigates to login, form validation implemented
+- **Form Validation**: Email format, required fields, error messages, loading states
+- **Removed**: Add-ons category, "concierge" terminology replaced with "service/specialist"
