@@ -1,5 +1,6 @@
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Star, Truck, Calendar, Clock, Sparkles } from 'lucide-react';
+import { ArrowRight, Star, Truck, Calendar, Clock, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { mockProducts } from '@/data/mockProducts';
@@ -8,6 +9,24 @@ import { formatINR } from '@/lib/currency';
 
 export default function Home() {
   const featuredProducts = mockProducts.filter(p => p.isFeatured);
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  // Auto-advance carousel every 5 seconds
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % featuredProducts.length);
+    }, 5000);
+
+    return () => clearInterval(timer);
+  }, [featuredProducts.length]);
+
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % featuredProducts.length);
+  };
+
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + featuredProducts.length) % featuredProducts.length);
+  };
 
   return (
     <div className="flex flex-col bg-white">
@@ -52,11 +71,11 @@ export default function Home() {
 
       {/* Services Stats */}
       <section className="bg-primary py-16 border-y border-secondary/20">
-        <div className="container grid grid-cols-2 md:grid-cols-4 gap-12 text-center text-white">
+        <div className="container grid grid-cols-2 md:grid-cols-3 gap-12 text-center text-white">
           <div className="space-y-3 animate-scale-in">
             <Truck className="h-10 w-10 mx-auto text-secondary" />
             <h3 className="text-lg font-semibold">Same-Day Delivery</h3>
-            <p className="text-sm text-white/70">Available in Select Cities</p>
+            <p className="text-sm text-white/70">Bangalore, Karnataka</p>
           </div>
           <div className="space-y-3 animate-scale-in" style={{ animationDelay: '0.1s' }}>
             <Calendar className="h-10 w-10 mx-auto text-secondary" />
@@ -64,13 +83,8 @@ export default function Home() {
             <p className="text-sm text-white/70">Choose Your Perfect Time</p>
           </div>
           <div className="space-y-3 animate-scale-in" style={{ animationDelay: '0.2s' }}>
-            <Sparkles className="h-10 w-10 mx-auto text-secondary" />
-            <h3 className="text-lg font-semibold">Nationwide Shipping</h3>
-            <p className="text-sm text-white/70">Freshness Guaranteed</p>
-          </div>
-          <div className="space-y-3 animate-scale-in" style={{ animationDelay: '0.3s' }}>
             <Clock className="h-10 w-10 mx-auto text-secondary" />
-            <h3 className="text-lg font-semibold">24/7 Concierge</h3>
+            <h3 className="text-lg font-semibold">24/7 Support</h3>
             <p className="text-sm text-white/70">Expert Floral Support</p>
           </div>
         </div>
@@ -89,7 +103,7 @@ export default function Home() {
             </Link>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <CategoryCard 
               title="Oh My Bloom's" 
               image="https://miaoda-site-img.s3cdn.medo.dev/images/KLing_8fb5dcf8-22bd-4fbd-98ba-1611bfcdcc4d.jpg" 
@@ -99,7 +113,6 @@ export default function Home() {
               title="Oh My Love's" 
               image="https://miaoda-site-img.s3cdn.medo.dev/images/KLing_3556e18d-69b0-4c22-93c1-29efba584217.jpg" 
               link="/products?category=gift-hampers" 
-              className="md:row-span-2 h-full"
             />
             <CategoryCard 
               title="Oh My Celebration's" 
@@ -107,22 +120,15 @@ export default function Home() {
               link="/products?category=occasions" 
             />
             <CategoryCard 
-              title="Surprise Add-ons" 
-              image="https://miaoda-site-img.s3cdn.medo.dev/images/KLing_6bbe1cd4-2103-4b1e-b55e-83ffbca65dd2.jpg" 
-              link="/products?category=add-on-gifts" 
-              className="md:col-start-1"
-            />
-            <CategoryCard 
               title="Oh My Feel's" 
               image="https://miaoda-site-img.s3cdn.medo.dev/images/KLing_03fde315-7935-4968-98e6-d7b417bd3057.jpg" 
               link="/surprise-services" 
-              className="md:col-start-3"
             />
           </div>
         </div>
       </section>
 
-      {/* Featured Products */}
+      {/* Featured Products Carousel */}
       <section className="py-28 bg-muted/20">
         <div className="container text-center mb-20 space-y-4">
           <h2 className="text-5xl md:text-6xl font-bold tracking-tight text-primary">Featured Arrangements</h2>
@@ -132,12 +138,53 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="container grid grid-cols-1 md:grid-cols-3 gap-12">
-          {featuredProducts.map((product, index) => (
-            <div key={product.id} className="animate-slide-up" style={{ animationDelay: `${index * 0.1}s` }}>
-              <ProductCard product={product} />
+        <div className="container relative">
+          {/* Carousel Container */}
+          <div className="relative overflow-hidden">
+            <div 
+              className="flex transition-transform duration-700 ease-in-out"
+              style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+            >
+              {featuredProducts.map((product) => (
+                <div key={product.id} className="w-full flex-shrink-0 px-4">
+                  <div className="max-w-2xl mx-auto">
+                    <ProductCard product={product} />
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
+
+          {/* Navigation Arrows */}
+          <button
+            onClick={prevSlide}
+            className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white p-3 rounded-full shadow-lg transition-all hover:scale-110 z-10"
+            aria-label="Previous slide"
+          >
+            <ChevronLeft className="h-6 w-6 text-primary" />
+          </button>
+          <button
+            onClick={nextSlide}
+            className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white p-3 rounded-full shadow-lg transition-all hover:scale-110 z-10"
+            aria-label="Next slide"
+          >
+            <ChevronRight className="h-6 w-6 text-primary" />
+          </button>
+
+          {/* Dots Indicator */}
+          <div className="flex justify-center gap-2 mt-8">
+            {featuredProducts.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setCurrentSlide(index)}
+                className={cn(
+                  "h-3 w-3 rounded-full transition-all",
+                  currentSlide === index ? "bg-secondary w-8" : "bg-muted-foreground/30"
+                )}
+                aria-label={`Go to slide ${index + 1}`}
+              />
+            ))}
+          </div>
         </div>
       </section>
 

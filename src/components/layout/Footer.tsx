@@ -8,13 +8,13 @@ export default function Footer() {
         <div className="space-y-4">
           <div className="flex items-center gap-2">
             <img 
-              src="https://miaoda-conversation-file.s3cdn.medo.dev/user-9f5q10y1rcao/conv-9f5q2s385ibk/20260205/file-9fazfzri6lfk.jpg" 
+              src="https://miaoda-conversation-file.s3cdn.medo.dev/user-9f5q10y1rcao/conv-9f5q2s385ibk/20260206/file-9g06fervzrb4.png" 
               alt="OMG (Oh My Gudness) Logo" 
-              className="h-10 w-auto object-contain"
+              className="h-16 w-auto object-contain"
             />
           </div>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            OMG (Oh My Gudness) - Delivering luxury floral arrangements, hampers, and surprise event planning across the nation. 
+            OMG (Oh My Gudness) - Delivering luxury floral arrangements, hampers, and surprise event planning in Bangalore, Karnataka. 
             Crafting unforgettable moments since 2026.
           </p>
           <div className="flex items-center gap-4 pt-2">
@@ -27,7 +27,7 @@ export default function Footer() {
         <div>
           <h4 className="font-semibold mb-6 text-secondary">Quick Links</h4>
           <ul className="space-y-4 text-sm text-muted-foreground">
-            <li><Link to="/products" className="hover:text-secondary transition-colors">Shop All</Link></li>
+            <li><Link to="/products" className="hover:text-secondary transition-colors">Shop Collection's</Link></li>
             <li><Link to="/products?category=flower-arrangements" className="hover:text-secondary transition-colors">Oh My Bloom's</Link></li>
             <li><Link to="/products?category=gift-hampers" className="hover:text-secondary transition-colors">Oh My Love's</Link></li>
             <li><Link to="/products?category=occasions" className="hover:text-secondary transition-colors">Oh My Celebration's</Link></li>
@@ -39,9 +39,7 @@ export default function Footer() {
           <h4 className="font-semibold mb-6 text-secondary">Customer Care</h4>
           <ul className="space-y-4 text-sm text-muted-foreground">
             <li><Link to="#" className="hover:text-secondary transition-colors">Delivery Info</Link></li>
-            <li><Link to="#" className="hover:text-secondary transition-colors">Returns & Refunds</Link></li>
             <li><Link to="#" className="hover:text-secondary transition-colors">FAQ</Link></li>
-            <li><Link to="#" className="hover:text-secondary transition-colors">Contact Us</Link></li>
           </ul>
         </div>
 
@@ -57,7 +55,7 @@ export default function Footer() {
           </div>
           <div className="flex items-center gap-3 text-sm text-muted-foreground">
             <MapPin className="h-4 w-4 text-secondary" />
-            <span>Delivering Pan India</span>
+            <span>Bangalore, Karnataka</span>
           </div>
         </div>
       </div>
