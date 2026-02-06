@@ -14,10 +14,10 @@ import { Badge } from '@/components/ui/badge';
 
 const categories = [
   { name: 'All', slug: 'all' },
-  { name: 'Flowers', slug: 'flower-arrangements' },
-  { name: 'Hampers', slug: 'gift-hampers' },
-  { name: 'Occasions', slug: 'occasions' },
-  { name: 'Custom Orders', slug: 'custom-orders' },
+  { name: "Oh My Bloom's", slug: 'flower-arrangements' },
+  { name: "Oh My Love's", slug: 'gift-hampers' },
+  { name: "Oh My Celebration's", slug: 'occasions' },
+  { name: "Oh My Customisation's", slug: 'custom-orders' },
   { name: 'Add-ons', slug: 'add-on-gifts' },
 ];
 

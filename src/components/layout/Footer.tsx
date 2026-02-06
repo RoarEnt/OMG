@@ -28,9 +28,10 @@ export default function Footer() {
           <h4 className="font-semibold mb-6 text-secondary">Quick Links</h4>
           <ul className="space-y-4 text-sm text-muted-foreground">
             <li><Link to="/products" className="hover:text-secondary transition-colors">Shop All</Link></li>
-            <li><Link to="/products?category=flower-arrangements" className="hover:text-secondary transition-colors">Flowers</Link></li>
-            <li><Link to="/products?category=gift-hampers" className="hover:text-secondary transition-colors">Hampers</Link></li>
-            <li><Link to="/surprise-services" className="hover:text-secondary transition-colors">Event Planning</Link></li>
+            <li><Link to="/products?category=flower-arrangements" className="hover:text-secondary transition-colors">Oh My Bloom's</Link></li>
+            <li><Link to="/products?category=gift-hampers" className="hover:text-secondary transition-colors">Oh My Love's</Link></li>
+            <li><Link to="/products?category=occasions" className="hover:text-secondary transition-colors">Oh My Celebration's</Link></li>
+            <li><Link to="/surprise-services" className="hover:text-secondary transition-colors">Oh My Feel's</Link></li>
           </ul>
         </div>
 

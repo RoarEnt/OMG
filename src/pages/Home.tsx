@@ -91,18 +91,18 @@ export default function Home() {
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <CategoryCard 
-              title="Signature Bouquets" 
+              title="Oh My Bloom's" 
               image="https://miaoda-site-img.s3cdn.medo.dev/images/KLing_8fb5dcf8-22bd-4fbd-98ba-1611bfcdcc4d.jpg" 
               link="/products?category=flower-arrangements" 
             />
             <CategoryCard 
-              title="Luxury Hampers" 
+              title="Oh My Love's" 
               image="https://miaoda-site-img.s3cdn.medo.dev/images/KLing_3556e18d-69b0-4c22-93c1-29efba584217.jpg" 
               link="/products?category=gift-hampers" 
               className="md:row-span-2 h-full"
             />
             <CategoryCard 
-              title="Special Occasions" 
+              title="Oh My Celebration's" 
               image="https://miaoda-site-img.s3cdn.medo.dev/images/KLing_6bbe1cd4-2103-4b1e-b55e-83ffbca65dd2.jpg" 
               link="/products?category=occasions" 
             />
@@ -113,7 +113,7 @@ export default function Home() {
               className="md:col-start-1"
             />
             <CategoryCard 
-              title="Event Services" 
+              title="Oh My Feel's" 
               image="https://miaoda-site-img.s3cdn.medo.dev/images/KLing_03fde315-7935-4968-98e6-d7b417bd3057.jpg" 
               link="/surprise-services" 
               className="md:col-start-3"

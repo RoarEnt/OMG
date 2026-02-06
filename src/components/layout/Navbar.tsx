@@ -14,11 +14,11 @@ import { cn } from '@/lib/utils';
 import { useCart } from '@/contexts/CartContext';
 
 const navItems = [
-  { name: 'Flowers', href: '/products?category=flower-arrangements' },
-  { name: 'Hampers', href: '/products?category=gift-hampers' },
-  { name: 'Events & Surprise', href: '/surprise-services' },
-  { name: 'Occasions', href: '/products?category=occasions' },
-  { name: 'Custom Orders', href: '/products?category=custom-orders' },
+  { name: "Oh My Bloom's", href: '/products?category=flower-arrangements' },
+  { name: "Oh My Love's", href: '/products?category=gift-hampers' },
+  { name: "Oh My Feel's", href: '/surprise-services' },
+  { name: "Oh My Celebration's", href: '/products?category=occasions' },
+  { name: "Oh My Customisation's", href: '/products?category=custom-orders' },
 ];
 
 export default function Navbar() {
