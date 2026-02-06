@@ -38,19 +38,19 @@ export default function Home() {
             alt="Luxury Flower Arrangement"
             className="h-full w-full object-cover transition-transform duration-10000 hover:scale-110"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/80 via-primary/40 to-transparent" />
+          <div className="absolute inset-0 bg-white/10" />
         </div>
         
         <div className="container relative flex h-full items-center">
           <div className="max-w-2xl space-y-10 animate-slide-up">
-            <div className="inline-flex items-center gap-2 rounded-full border border-secondary/30 bg-secondary/10 px-5 py-2 text-base font-medium text-secondary">
+            <div className="inline-flex items-center gap-2 rounded-full border border-secondary/30 bg-secondary/10 px-5 py-2 text-base font-medium text-secondary backdrop-blur-sm">
               <Sparkles className="h-5 w-5" />
-              <span>Premium Floral Concierge</span>
+              <span>Premium Floral Service</span>
             </div>
-            <h1 className="text-6xl md:text-7xl font-bold tracking-tight text-white leading-[1.1]">
-              Elevating the Art of <span className="gradient-text bg-gradient-to-r from-secondary to-yellow-300 bg-clip-text text-transparent">Giving</span>
+            <h1 className="text-6xl md:text-7xl font-bold tracking-tight text-white leading-[1.1] drop-shadow-lg">
+              Elevating the Art of <span className="text-secondary">Giving</span>
             </h1>
-            <p className="text-xl md:text-2xl text-white/90 max-w-lg leading-relaxed">
+            <p className="text-xl md:text-2xl text-white/95 max-w-lg leading-relaxed drop-shadow-md">
               Exquisite bouquets, curated hampers, and bespoke surprise services for life's most precious moments.
             </p>
             <div className="flex flex-wrap gap-6 pt-4">
@@ -147,7 +147,7 @@ export default function Home() {
             >
               {featuredProducts.map((product) => (
                 <div key={product.id} className="w-full flex-shrink-0 px-4">
-                  <div className="max-w-2xl mx-auto">
+                  <div className="max-w-xl mx-auto">
                     <ProductCard product={product} />
                   </div>
                 </div>

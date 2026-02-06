@@ -8,9 +8,9 @@ export default function Footer() {
         <div className="space-y-4">
           <div className="flex items-center gap-2">
             <img 
-              src="https://miaoda-conversation-file.s3cdn.medo.dev/user-9f5q10y1rcao/conv-9f5q2s385ibk/20260206/file-9g06fervzrb4.png" 
+              src="https://miaoda-conversation-file.s3cdn.medo.dev/user-9f5q10y1rcao/conv-9f5q2s385ibk/20260206/file-9g120cd0i5fk.png" 
               alt="OMG (Oh My Gudness) Logo" 
-              className="h-16 w-auto object-contain"
+              className="h-14 w-auto object-contain"
             />
           </div>
           <p className="text-sm text-muted-foreground leading-relaxed">

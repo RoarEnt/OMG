@@ -47,7 +47,7 @@
   - [x] Updated Home page category cards
   - [x] Updated Footer quick links
 - [x] Step 11: Content & Feature Refinements
-  - [x] Updated logo to new OMG design (file-9g06fervzrb4.png) with larger size
+  - [x] Updated logo to new OMG design with larger size
   - [x] Removed "Returns & Refunds" and "Contact Us" from Customer Care section
   - [x] Removed "Add-ons" category from navigation
   - [x] Removed "Nationwide Shipping" feature
@@ -57,10 +57,17 @@
   - [x] Fixed category grid layout to 2x2 without overlap
   - [x] Removed "Surprise Add-ons" category card
   - [x] Implemented auto-carousel for featured products (5-second auto-advance)
+- [x] Step 12: Visual Refinements & Simplification
+  - [x] Updated to transparent logo (file-9g120cd0i5fk.png) with proper alignment
+  - [x] Reduced featured arrangements carousel image size by 50% (max-w-2xl to max-w-xl)
+  - [x] Replaced "Premium Floral Concierge" with "Premium Floral Service"
+  - [x] Removed dark gradient mask from hero section for fresh, elegant look
+  - [x] Added subtle white overlay (bg-white/10) and backdrop blur to badge
+  - [x] Enhanced text readability with drop shadows instead of dark overlay
 
 ## Notes
 - **Final Theme**: Pure white background (#FFFFFF), Black text (#000000), Gold accents (#D4AF37), Royal Blue accent (#002366)
-- **Logo**: https://miaoda-conversation-file.s3cdn.medo.dev/user-9f5q10y1rcao/conv-9f5q2s385ibk/20260206/file-9g06fervzrb4.png (h-14 in Navbar, h-16 in Footer)
+- **Logo**: https://miaoda-conversation-file.s3cdn.medo.dev/user-9f5q10y1rcao/conv-9f5q2s385ibk/20260206/file-9g120cd0i5fk.png (transparent PNG, h-12 in Navbar, h-14 in Footer)
 - **Key features**: Luxury feel, specific delivery slots, event planning, premium white theme
 - **Currency**: All prices in Indian Rupees (INR) with proper formatting
 - **Contact**: Phone +91 8147736396, Email info@ohmygudness.in
@@ -75,7 +82,8 @@
 - **Product Count**: 18 products across all categories
 - **Animations**: Smooth transitions, hover effects, entrance animations on scroll
 - **Typography**: Enhanced font sizes - H1: 5xl-6xl, H2: 4xl-5xl, H3: 3xl-4xl, Body: base-lg
-- **Featured Products**: Auto-carousel with 5-second intervals, manual navigation arrows, and dot indicators
+- **Featured Products**: Auto-carousel with 5-second intervals, manual navigation arrows, dot indicators, 50% reduced size (max-w-xl)
 - **Category Layout**: Clean 2x2 grid (Oh My Bloom's, Oh My Love's, Oh My Celebration's, Oh My Feel's)
 - **Services**: Same-Day Delivery, Scheduled Slots, 24/7 Support (removed Nationwide Shipping)
 - **Customer Care**: Delivery Info, FAQ only (removed Returns & Refunds, Contact Us)
+- **Hero Section**: Clean, fresh look with minimal overlay, text drop shadows for readability, "Premium Floral Service" badge
