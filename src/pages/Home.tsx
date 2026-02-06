@@ -37,7 +37,7 @@ export default function Home() {
             <div className="flex flex-wrap gap-6 pt-4">
               <Link to="/products">
                 <Button size="lg" variant="secondary" className="h-16 px-10 text-lg font-semibold hover-lift">
-                  Shop Collection
+                  Shop Collection's
                 </Button>
               </Link>
               <Link to="/surprise-services">
