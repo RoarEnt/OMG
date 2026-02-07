@@ -10,7 +10,8 @@ import {
   CheckCircle2, 
   ArrowLeft,
   Wallet,
-  HandCoins
+  HandCoins,
+  Moon
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -24,6 +25,7 @@ export default function Checkout() {
   const navigate = useNavigate();
   const { cart, cartTotal, clearCart } = useCart();
   const [isSuccess, setIsSuccess] = useState(false);
+  const [deliveryOption, setDeliveryOption] = useState('scheduled');
 
   const form = useForm({
     defaultValues: {
@@ -106,7 +108,7 @@ export default function Checkout() {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel>Full Name</FormLabel>
-                        <FormControl><Input placeholder="John Doe" {...field} className="h-12" required /></FormControl>
+                        <FormControl><Input placeholder="Enter your name" {...field} className="h-12" required /></FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
@@ -117,7 +119,7 @@ export default function Checkout() {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel>Email Address</FormLabel>
-                        <FormControl><Input placeholder="john@example.com" type="email" {...field} className="h-12" required /></FormControl>
+                        <FormControl><Input placeholder="Enter your email" type="email" {...field} className="h-12" required /></FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
@@ -129,7 +131,7 @@ export default function Checkout() {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Mobile Number</FormLabel>
-                      <FormControl><Input placeholder="+1 (555) 000-0000" {...field} className="h-12" required /></FormControl>
+                      <FormControl><Input placeholder="Enter your mobile number" {...field} className="h-12" required /></FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -148,7 +150,7 @@ export default function Checkout() {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Delivery Address</FormLabel>
-                      <FormControl><Input placeholder="Apt, Street, Building" {...field} className="h-12" required /></FormControl>
+                      <FormControl><Input placeholder="Enter your address" {...field} className="h-12" required /></FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -163,9 +165,12 @@ export default function Checkout() {
                       <FormItem>
                         <FormControl>
                           <RadioGroup
-                            onValueChange={field.onChange}
+                            onValueChange={(value) => {
+                              field.onChange(value);
+                              setDeliveryOption(value);
+                            }}
                             defaultValue={field.value}
-                            className="grid grid-cols-1 md:grid-cols-2 gap-4"
+                            className="grid grid-cols-1 md:grid-cols-3 gap-4"
                           >
                             <Label
                               className={`flex items-center justify-between p-4 rounded-xl border-2 cursor-pointer transition-all ${
@@ -195,6 +200,20 @@ export default function Checkout() {
                               </div>
                               <Truck className="h-5 w-5 text-muted-foreground" />
                             </Label>
+                            <Label
+                              className={`flex items-center justify-between p-4 rounded-xl border-2 cursor-pointer transition-all ${
+                                field.value === 'midnight' ? 'border-secondary bg-secondary/5' : 'border-muted'
+                              }`}
+                            >
+                              <div className="flex items-center gap-3">
+                                <RadioGroupItem value="midnight" />
+                                <div className="space-y-1">
+                                  <p className="font-bold">Midnight Surprise</p>
+                                  <p className="text-xs text-muted-foreground">12 AM Delivery</p>
+                                </div>
+                              </div>
+                              <Moon className="h-5 w-5 text-muted-foreground" />
+                            </Label>
                           </RadioGroup>
                         </FormControl>
                       </FormItem>
@@ -202,17 +221,18 @@ export default function Checkout() {
                   />
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <FormField
-                    control={form.control}
-                    name="deliveryDate"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Preferred Date</FormLabel>
-                        <FormControl><Input type="date" {...field} className="h-12" required /></FormControl>
-                      </FormItem>
-                    )}
-                  />
+                {deliveryOption !== 'same-day' && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <FormField
+                      control={form.control}
+                      name="deliveryDate"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Preferred Date</FormLabel>
+                          <FormControl><Input type="date" {...field} className="h-12" required /></FormControl>
+                        </FormItem>
+                      )}
+                    />
                   <FormField
                     control={form.control}
                     name="deliveryTime"
@@ -230,7 +250,8 @@ export default function Checkout() {
                       </FormItem>
                     )}
                   />
-                </div>
+                  </div>
+                )}
               </section>
 
               {/* Payment Method */}

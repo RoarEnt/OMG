@@ -147,21 +147,25 @@ export default function Navbar() {
         <div className="container">
           <div className="relative">
             <div className="hidden lg:flex items-center gap-8 py-4 overflow-x-auto scrollbar-hide scroll-smooth">
-              {navItems.map((item) => (
-                <Link
-                  key={item.name}
-                  to={item.href}
-                  className={cn(
-                    "text-base font-medium transition-all duration-300 hover:text-secondary relative group whitespace-nowrap flex-shrink-0 px-2",
-                    location.pathname + location.search === item.href ? "text-secondary" : "text-foreground/80"
-                  )}
-                >
-                  {item.name}
-                  <span className={cn(
+              {navItems.map((item, index) => (
+                <div key={item.name} className="flex items-center gap-8">
+                  <Link
+                    to={item.href}
+                    className={cn(
+                      "text-base font-medium transition-all duration-300 hover:text-secondary relative group whitespace-nowrap flex-shrink-0 px-2",
+                      location.pathname + location.search === item.href ? "text-secondary" : "text-foreground/80"
+                    )}
+                  >
+                    {item.name}
+                    <span className={cn(
                     "absolute -bottom-4 left-0 h-0.5 bg-secondary transition-all duration-300",
                     location.pathname + location.search === item.href ? "w-full" : "w-0 group-hover:w-full"
                   )} />
-                </Link>
+                  </Link>
+                  {index < navItems.length - 1 && (
+                    <span className="text-muted-foreground/30">|</span>
+                  )}
+                </div>
               ))}
             </div>
           </div>

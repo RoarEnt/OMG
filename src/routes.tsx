@@ -6,6 +6,8 @@ import Checkout from './pages/Checkout';
 import SurpriseServices from './pages/SurpriseServices';
 import Wishlist from './pages/Wishlist';
 import Login from './pages/Login';
+import DeliveryInfo from './pages/DeliveryInfo';
+import FAQ from './pages/FAQ';
 import NotFound from './pages/NotFound';
 import type { ReactNode } from 'react';
 
@@ -60,6 +62,16 @@ const routes: RouteConfig[] = [
     name: 'Sign Up',
     path: '/signup',
     element: <Login />
+  },
+  {
+    name: 'Delivery Info',
+    path: '/delivery-info',
+    element: <DeliveryInfo />
+  },
+  {
+    name: 'FAQ',
+    path: '/faq',
+    element: <FAQ />
   },
   {
     name: 'Not Found',

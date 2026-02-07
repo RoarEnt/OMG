@@ -188,6 +188,64 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Gallery Section */}
+      <section className="py-28 bg-white">
+        <div className="container text-center mb-20 space-y-4">
+          <h2 className="text-5xl md:text-6xl font-bold tracking-tight text-primary">Our Gallery</h2>
+          <div className="h-1 w-32 bg-secondary mx-auto" />
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            A glimpse into our world of luxury florals and unforgettable moments
+          </p>
+        </div>
+
+        <div className="container">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="md:col-span-2 md:row-span-2 overflow-hidden rounded-2xl luxury-shadow hover-lift">
+              <img 
+                src="https://miaoda-site-img.s3cdn.medo.dev/images/KLing_66ade087-5eac-4fb3-83db-431e8df6b554.jpg" 
+                alt="Luxury Flower Arrangement" 
+                className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+              />
+            </div>
+            <div className="overflow-hidden rounded-2xl luxury-shadow hover-lift">
+              <img 
+                src="https://miaoda-site-img.s3cdn.medo.dev/images/KLing_c023c54c-4d4a-425e-aee3-ef5a6118cf40.jpg" 
+                alt="Premium Gift Hamper" 
+                className="w-full h-64 object-cover transition-transform duration-700 hover:scale-110"
+              />
+            </div>
+            <div className="overflow-hidden rounded-2xl luxury-shadow hover-lift">
+              <img 
+                src="https://miaoda-site-img.s3cdn.medo.dev/images/KLing_72323cbd-096f-46c9-91cf-bd7a3ac90808.jpg" 
+                alt="Romantic Rose Arrangement" 
+                className="w-full h-64 object-cover transition-transform duration-700 hover:scale-110"
+              />
+            </div>
+            <div className="overflow-hidden rounded-2xl luxury-shadow hover-lift">
+              <img 
+                src="https://miaoda-site-img.s3cdn.medo.dev/images/KLing_965d1a2d-371b-4b3f-b293-31d0d3bbfe15.jpg" 
+                alt="Birthday Celebration Flowers" 
+                className="w-full h-64 object-cover transition-transform duration-700 hover:scale-110"
+              />
+            </div>
+            <div className="md:col-span-2 overflow-hidden rounded-2xl luxury-shadow hover-lift">
+              <img 
+                src="https://miaoda-site-img.s3cdn.medo.dev/images/KLing_14558096-74be-4c1a-a8a2-e0334e6050d9.jpg" 
+                alt="Luxury Floral Event Decoration" 
+                className="w-full h-64 object-cover transition-transform duration-700 hover:scale-110"
+              />
+            </div>
+            <div className="overflow-hidden rounded-2xl luxury-shadow hover-lift">
+              <img 
+                src="https://miaoda-site-img.s3cdn.medo.dev/images/KLing_71dc3f4f-be8e-455d-9c1a-cdfb7d267edc.jpg" 
+                alt="Elegant Orchid Arrangement" 
+                className="w-full h-64 object-cover transition-transform duration-700 hover:scale-110"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="py-28 bg-primary text-white overflow-hidden relative">
         <div className="absolute top-0 right-0 w-1/3 h-full opacity-10 pointer-events-none">

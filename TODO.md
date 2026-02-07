@@ -1,48 +1,32 @@
 # Task: OMG (Oh My Gudness) Luxury Gifting E-commerce Website
 
 ## Plan
-- [x] Step 1: Initialize Database and Theme
-- [x] Step 2: Core Infrastructure
-- [x] Step 3: Product Management
-- [x] Step 4: Shopping Experience
-- [x] Step 5: Specialized Services
-- [x] Step 6: Home Page & Polish
-- [x] Step 7: Currency Conversion to INR
-- [x] Step 8: Final Rebranding & White Theme
-- [x] Step 9: UI/UX Enhancement & Polish
-- [x] Step 10: Category Branding Update
-- [x] Step 11: Content & Feature Refinements
-- [x] Step 12: Visual Refinements & Simplification
-- [x] Step 13: Functionality Enhancements
-  - [x] Implemented functional search bar with form submission and navigation
-  - [x] Made wishlist button functional with link to wishlist page
-  - [x] Profile icon now navigates directly to login page when not logged in
-  - [x] Further reduced featured arrangements size (max-w-md)
-  - [x] Added comprehensive form validation to Surprise Services form
-  - [x] Made "Inquire Now" button functional with submit handler
-  - [x] Changed form background from grey to white
-  - [x] Removed add-ons category from Products page
-  - [x] Created Wishlist page with empty state
-  - [x] Created Login page with validation
-  - [x] Added routes for wishlist and login pages
-  - [x] Replaced all "concierge" references with simpler terms
+- [x] Step 1-12: Previous implementations completed
+- [x] Step 13: Functionality Enhancements (search, wishlist, profile navigation, form validation)
+- [x] Step 14: Comprehensive UI/UX Improvements
+  - [x] Replaced Twitter with YouTube icon in Footer
+  - [x] Added Newsletter subscription section in Footer
+  - [x] Added pipeline (|) separators between category navigation items
+  - [x] Updated Checkout page with Midnight Surprise delivery option
+  - [x] Hide date selection for same-day delivery in Checkout
+  - [x] Updated all form placeholders (Enter your name, email, mobile, address)
+  - [x] Created Delivery Info page with detailed delivery information
+  - [x] Created FAQ page with comprehensive Q&A
+  - [x] Made Delivery Info and FAQ links functional in Footer
+  - [x] Added Gallery section to Home page with 6 luxury floral images
+  - [ ] Add Buy Now button to Product Detail page
+  - [ ] Make products wishlist-able with heart icon functionality
+  - [ ] Change Quick View delivery options background from grey to white
+  - [ ] Add background images to all category pages (Bloom's, Love's, Celebration's, Customisation's)
+  - [ ] Remove black shadows/overlays from category pages for fresh look
 
 ## Notes
-- **Final Theme**: Pure white background (#FFFFFF), Black text (#000000), Gold accents (#D4AF37)
-- **Logo**: Transparent PNG (file-9g120cd0i5fk.png), h-12 in Navbar, h-14 in Footer
-- **Service Area**: Bangalore, Karnataka
-- **Branded Categories**: 
-  - Oh My Bloom's (Flowers)
-  - Oh My Love's (Hampers)
-  - Oh My Feel's (Events & Surprise)
-  - Oh My Celebration's (Occasions)
-  - Oh My Customisation's (Custom Orders)
-- **Featured Products**: Auto-carousel, 5-second intervals, max-w-md size
-- **Services**: Same-Day Delivery, Scheduled Slots, 24/7 Support
-- **Customer Care**: Delivery Info, FAQ only
-- **Hero Section**: Clean look with minimal overlay, "Premium Floral Service" badge
-- **Search**: Functional search bar navigates to products page with query
-- **Wishlist**: Functional link, dedicated page with empty state
-- **Authentication**: Profile icon navigates to login, form validation implemented
-- **Form Validation**: Email format, required fields, error messages, loading states
-- **Removed**: Add-ons category, "concierge" terminology replaced with "service/specialist"
+- **Social Media**: Instagram, Facebook, YouTube (replaced Twitter)
+- **Newsletter**: Email subscription form in footer with toast notification
+- **Delivery Options**: Same-Day, Scheduled, Midnight Surprise (3 options)
+- **Same-Day Delivery**: Date picker hidden, only time slot shown
+- **Form Placeholders**: All updated to "Enter your..." format
+- **Customer Care Pages**: Delivery Info and FAQ now functional with dedicated pages
+- **Gallery**: 6-image grid layout with hover effects and luxury shadows
+- **Category Navigation**: Pipeline separators added between items
+- **Checkout Improvements**: Midnight Surprise option, conditional date field, updated placeholders

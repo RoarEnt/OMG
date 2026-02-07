@@ -1,9 +1,49 @@
 import { Link } from 'react-router-dom';
-import { Instagram, Facebook, Twitter, Mail, Phone, MapPin } from 'lucide-react';
+import { Instagram, Facebook, Youtube, Mail, Phone, MapPin } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { useState } from 'react';
+import { useToast } from '@/hooks/use-toast';
 
 export default function Footer() {
+  const { toast } = useToast();
+  const [email, setEmail] = useState('');
+
+  const handleNewsletterSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (email) {
+      toast({
+        title: "Subscribed!",
+        description: "Thank you for subscribing to our newsletter.",
+      });
+      setEmail('');
+    }
+  };
   return (
     <footer className="bg-primary text-primary-foreground pt-16 pb-8">
+      {/* Newsletter Section */}
+      <div className="container mb-16">
+        <div className="bg-secondary/10 rounded-2xl p-12 text-center border border-secondary/20">
+          <h3 className="text-3xl font-bold mb-4">Stay in Bloom</h3>
+          <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
+            Subscribe to our newsletter for exclusive offers, floral tips, and early access to new collections.
+          </p>
+          <form onSubmit={handleNewsletterSubmit} className="flex gap-4 max-w-md mx-auto">
+            <Input
+              type="email"
+              placeholder="Enter your email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="h-12 bg-white text-foreground"
+              required
+            />
+            <Button type="submit" variant="secondary" className="h-12 px-8">
+              Subscribe
+            </Button>
+          </form>
+        </div>
+      </div>
+
       <div className="container grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-border pb-12">
         <div className="space-y-4">
           <div className="flex items-center gap-2">
@@ -20,7 +60,7 @@ export default function Footer() {
           <div className="flex items-center gap-4 pt-2">
             <Instagram className="h-5 w-5 cursor-pointer hover:text-secondary transition-colors" />
             <Facebook className="h-5 w-5 cursor-pointer hover:text-secondary transition-colors" />
-            <Twitter className="h-5 w-5 cursor-pointer hover:text-secondary transition-colors" />
+            <Youtube className="h-5 w-5 cursor-pointer hover:text-secondary transition-colors" />
           </div>
         </div>
 
@@ -38,8 +78,8 @@ export default function Footer() {
         <div>
           <h4 className="font-semibold mb-6 text-secondary">Customer Care</h4>
           <ul className="space-y-4 text-sm text-muted-foreground">
-            <li><Link to="#" className="hover:text-secondary transition-colors">Delivery Info</Link></li>
-            <li><Link to="#" className="hover:text-secondary transition-colors">FAQ</Link></li>
+            <li><Link to="/delivery-info" className="hover:text-secondary transition-colors">Delivery Info</Link></li>
+            <li><Link to="/faq" className="hover:text-secondary transition-colors">FAQ</Link></li>
           </ul>
         </div>
 
