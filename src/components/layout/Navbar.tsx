@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ShoppingCart, Menu, Search, Heart, User } from 'lucide-react';
+import { ShoppingCart, Menu, Search, Heart, User, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import {
@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
 import { useCart } from '@/contexts/CartContext';
+import { useAuth } from '@/contexts/AuthContext';
 
 const navItems = [
   { name: "Oh My Bloom's", href: '/products?category=flower-arrangements' },
@@ -24,10 +25,10 @@ const navItems = [
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [isLoggedIn] = useState(false); // TODO: Connect to auth context
   const location = useLocation();
   const navigate = useNavigate();
   const { cartCount } = useCart();
+  const { user, signOut, isAuthenticated } = useAuth();
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,6 +40,11 @@ export default function Navbar() {
 
   const handleProfileClick = () => {
     navigate('/login');
+  };
+
+  const handleLogout = async () => {
+    await signOut();
+    navigate('/');
   };
 
   return (
@@ -87,7 +93,7 @@ export default function Navbar() {
           </Link>
 
           {/* Profile Dropdown */}
-          {!isLoggedIn ? (
+          {!isAuthenticated ? (
             <Button 
               variant="ghost" 
               size="icon" 
@@ -104,6 +110,10 @@ export default function Navbar() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-48">
+                <div className="px-2 py-1.5 text-sm font-semibold">
+                  {user?.email}
+                </div>
+                <DropdownMenuSeparator />
                 <DropdownMenuItem>
                   <Link to="/profile" className="w-full">My Profile</Link>
                 </DropdownMenuItem>
@@ -111,7 +121,8 @@ export default function Navbar() {
                   <Link to="/orders" className="w-full">My Orders</Link>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem className="text-destructive">
+                <DropdownMenuItem className="text-destructive" onClick={handleLogout}>
+                  <LogOut className="mr-2 h-4 w-4" />
                   Logout
                 </DropdownMenuItem>
               </DropdownMenuContent>
