@@ -2,52 +2,46 @@
 
 ## Plan
 - [x] Step 1-8: Database setup, RLS policies, product migration, API functions, authentication system
-- [x] Step 9: Wishlist Button Functionality
-  - [x] Import wishlist API functions in ProductDetail page
-  - [x] Add state for wishlist status (inWishlist, wishlistLoading)
-  - [x] Create checkWishlistStatus function to check if product is in wishlist
-  - [x] Create handleWishlistToggle function for add/remove operations
-  - [x] Update Heart button with onClick handler
-  - [x] Add visual feedback (filled heart when in wishlist, secondary color)
-  - [x] Add authentication check (redirect to login if not authenticated)
-  - [x] Add toast notifications for wishlist operations
-  - [x] Add loading state to prevent multiple clicks
+- [x] Step 9: Wishlist Button Functionality (Initial Implementation)
 - [x] Step 10: Midnight Surprise Time Slot Fix
-  - [x] Update Checkout page to conditionally render time slot
-  - [x] Show fixed "Midnight Surprise (00:00)" text when midnight option selected
-  - [x] Display Moon icon with fixed text in muted background
-  - [x] Show dropdown with 3 options (Morning, Afternoon, Evening) for other delivery options
-  - [x] Remove "Midnight Surprise" from dropdown options
-- [ ] Step 11: Products Page Integration
+- [x] Step 11: Fix Wishlist UUID Error
+  - [x] Updated ProductDetail to fetch products from database using getProductBySlug()
+  - [x] Replaced mockProducts with real database products (with UUID ids)
+  - [x] Updated image field references (image → image_url, hoverImage → hover_image_url)
+  - [x] Updated product field references (rating, reviews_count, inventory_count)
+  - [x] Removed features field (not in database schema)
+  - [x] Added loading state for product fetching
+  - [x] Added error handling for product not found
+- [x] Step 12: Wishlist Page Integration
+  - [x] Updated Wishlist page to fetch from database using getWishlist()
+  - [x] Added authentication check (redirect to login if not authenticated)
+  - [x] Implemented handleRemove function with removeFromWishlist()
+  - [x] Implemented handleAddToCart function
+  - [x] Updated UI to display products from database (with nested products object)
+  - [x] Added loading skeleton
+  - [x] Added error handling with toast notifications
+  - [x] Fixed field references (image_url, price formatting)
+- [ ] Step 13: Products Page Integration
   - [ ] Replace mockProducts with getProducts() API call
   - [ ] Add loading states while fetching
   - [ ] Add error handling
   - [ ] Implement real-time category filtering
-- [ ] Step 12: Product Detail Page Integration
-  - [ ] Fetch product by slug from database
-  - [ ] Add loading skeleton
-  - [ ] Handle product not found
-- [ ] Step 13: Home Page Integration
+- [ ] Step 14: Home Page Integration
   - [ ] Fetch featured products from database
   - [ ] Update category cards with real data
-- [ ] Step 14: Checkout Integration
+- [ ] Step 15: Checkout Integration
   - [ ] Require authentication for checkout
   - [ ] Submit order to database via createOrder()
   - [ ] Clear cart after successful order
   - [ ] Redirect to order confirmation
-- [ ] Step 15: Create Orders Page
+- [ ] Step 16: Create Orders Page
   - [ ] Fetch user orders with getUserOrders()
   - [ ] Display order history
   - [ ] Show order details and status
-- [ ] Step 16: Create Profile Page
+- [ ] Step 17: Create Profile Page
   - [ ] Fetch user profile
   - [ ] Allow profile editing
   - [ ] Update profile in database
-- [ ] Step 17: Wishlist Page Integration
-  - [ ] Fetch wishlist from database using getWishlist()
-  - [ ] Display wishlist items with product details
-  - [ ] Add remove functionality
-  - [ ] Show empty state when no items
 - [ ] Step 18: Protected Routes
   - [ ] Create ProtectedRoute component
   - [ ] Protect checkout, orders, profile pages
@@ -62,48 +56,90 @@
 
 ## Recent Changes
 
-### Wishlist Button Implementation
-- **Location**: ProductDetail page (`src/pages/ProductDetail.tsx`)
-- **Functionality**: 
-  - Heart button now toggles wishlist status
-  - Checks authentication before allowing wishlist operations
-  - Shows filled heart with secondary color when product is in wishlist
-  - Shows outline heart when product is not in wishlist
-  - Displays toast notifications for success/error
-  - Redirects to login if user is not authenticated
-  - Prevents multiple clicks with loading state
+### Fixed UUID Error in Wishlist
+**Problem**: Wishlist was trying to use mock product IDs (strings like "1", "2", "3") which are not valid UUIDs for the database.
 
-### Midnight Surprise Time Slot Fix
-- **Location**: Checkout page (`src/pages/Checkout.tsx`)
-- **Changes**:
-  - When "Midnight Surprise" delivery option is selected, time slot shows fixed text
-  - Displays "Midnight Surprise (00:00)" with Moon icon in muted background
-  - Time slot is not editable for midnight delivery
-  - For "Scheduled Delivery", dropdown shows 3 options: Morning, Afternoon, Evening
-  - Removed "Midnight Surprise" from dropdown options (it's a separate delivery option)
+**Solution**: 
+- Updated ProductDetail page to fetch products from database instead of using mockProducts
+- Database products have proper UUID format for ids
+- Now wishlist operations use correct UUID product IDs
 
-## Technical Implementation Details
+**Changes Made**:
+1. **ProductDetail.tsx**:
+   - Replaced `mockProducts.find()` with `getProductBySlug()` API call
+   - Added `product` state and `loading` state
+   - Added `fetchProduct()` function to fetch from database
+   - Updated all field references to match database schema:
+     - `product.image` → `product.image_url`
+     - `product.hoverImage` → `product.hover_image_url`
+     - Added `product.rating`, `product.reviews_count`, `product.inventory_count`
+     - Removed `product.features` (not in database)
+   - Added loading skeleton while fetching
+   - Added error handling for failed fetch
 
-### Wishlist Integration Flow
+2. **Wishlist.tsx**:
+   - Imported `getWishlist`, `removeFromWishlist` from API
+   - Added `fetchWishlist()` function to load wishlist from database
+   - Added authentication check (redirect if not logged in)
+   - Implemented `handleRemove()` to remove items from wishlist
+   - Implemented `handleAddToCart()` to add wishlist items to cart
+   - Updated UI to use nested `item.products` object from database
+   - Fixed field references: `item.products.image_url`, `item.products.name`, etc.
+   - Added loading skeleton
+   - Added error handling with toast notifications
+
+### Wishlist Data Structure
+The database returns wishlist items with this structure:
+```typescript
+{
+  id: UUID,              // wishlist entry id
+  user_id: UUID,         // user who owns this wishlist item
+  product_id: UUID,      // product id (foreign key)
+  created_at: timestamp,
+  products: {            // nested product object from join
+    id: UUID,
+    name: string,
+    slug: string,
+    price: number,
+    image_url: string,
+    hover_image_url: string,
+    // ... other product fields
+  }
+}
+```
+
+## Technical Notes
+
+### Database vs Mock Data
+- **Mock Products**: Have simple string IDs ("1", "2", "3") and field names like `image`, `hoverImage`, `features`
+- **Database Products**: Have UUID IDs and field names like `image_url`, `hover_image_url`, `rating`, `reviews_count`
+- **Migration Path**: Pages must be updated to fetch from database to use correct IDs and field names
+
+### Field Mapping
+| Mock Field | Database Field |
+|------------|----------------|
+| id (string) | id (UUID) |
+| image | image_url |
+| hoverImage | hover_image_url |
+| features | (not in DB) |
+| - | rating |
+| - | reviews_count |
+| - | inventory_count |
+| - | is_bestseller |
+
+### Wishlist Flow
 1. User clicks heart icon on product detail page
-2. System checks if user is authenticated
-3. If not authenticated, redirect to login with return URL
-4. If authenticated, check current wishlist status
-5. Toggle wishlist (add if not in wishlist, remove if in wishlist)
-6. Update UI with filled/outline heart
-7. Show toast notification
-8. Update wishlist count in navbar (future enhancement)
-
-### Midnight Surprise UX
-- Midnight Surprise is a special delivery option (separate from scheduled delivery)
-- When selected, delivery time is automatically set to 00:00 (midnight)
-- User cannot change the time slot (it's fixed by design)
-- Visual feedback: Moon icon + fixed text in muted background
-- Date selector remains active (user can choose which date for midnight delivery)
+2. System checks authentication
+3. If authenticated, calls `addToWishlist(product.id)` with UUID
+4. Database creates wishlist entry with user_id and product_id
+5. RLS policy ensures user can only add to their own wishlist
+6. Wishlist page fetches with `getWishlist()` which joins products table
+7. Returns array of wishlist items with nested product details
 
 ## Notes
-- **Wishlist Authentication**: Users must be logged in to use wishlist
-- **Wishlist Visual Feedback**: Filled heart (secondary color) = in wishlist, Outline heart = not in wishlist
-- **Midnight Surprise**: Fixed time slot at 00:00, cannot be changed
-- **Time Slot Options**: Morning (09:00-12:00), Afternoon (13:00-17:00), Evening (18:00-21:00)
-- **Delivery Options**: Same-Day (no date picker), Scheduled (date + time slot), Midnight Surprise (date + fixed midnight time)
+- **UUID Format**: All product IDs in database are UUIDs (e.g., "550e8400-e29b-41d4-a716-446655440000")
+- **Mock Data**: Should only be used as fallback or for development
+- **Production**: All pages should fetch from database for real-time data
+- **Wishlist Authentication**: Required for all wishlist operations
+- **Product Detail**: Now fetches from database, ensuring correct UUID for wishlist
+- **Wishlist Page**: Displays products from database with proper formatting

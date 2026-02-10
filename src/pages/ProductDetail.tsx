@@ -18,11 +18,10 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { mockProducts } from '@/data/mockProducts';
 import { useCart } from '@/contexts/CartContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
-import { addToWishlist, removeFromWishlist, isInWishlist } from '@/db/api';
+import { getProductBySlug, addToWishlist, removeFromWishlist, isInWishlist } from '@/db/api';
 
 export default function ProductDetail() {
   const { slug } = useParams();
@@ -34,14 +33,37 @@ export default function ProductDetail() {
   const [activeImage, setActiveImage] = useState(0);
   const [inWishlist, setInWishlist] = useState(false);
   const [wishlistLoading, setWishlistLoading] = useState(false);
+  const [product, setProduct] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
 
-  const product = mockProducts.find(p => p.slug === slug);
+  useEffect(() => {
+    if (slug) {
+      fetchProduct();
+    }
+  }, [slug]);
 
   useEffect(() => {
     if (product && isAuthenticated) {
       checkWishlistStatus();
     }
   }, [product, isAuthenticated]);
+
+  const fetchProduct = async () => {
+    try {
+      setLoading(true);
+      const data = await getProductBySlug(slug!);
+      setProduct(data);
+    } catch (error) {
+      console.error('Error fetching product:', error);
+      toast({
+        title: "Error",
+        description: "Failed to load product details.",
+        variant: "destructive",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const checkWishlistStatus = async () => {
     if (!product) return;
@@ -94,6 +116,19 @@ export default function ProductDetail() {
     }
   };
 
+  if (loading) {
+    return (
+      <div className="bg-background min-h-screen pb-20">
+        <div className="container py-20 text-center">
+          <div className="animate-pulse">
+            <div className="h-8 bg-muted rounded w-1/3 mx-auto mb-4"></div>
+            <div className="h-4 bg-muted rounded w-1/2 mx-auto"></div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (!product) {
     return (
       <div className="container py-20 text-center">
@@ -116,7 +151,11 @@ export default function ProductDetail() {
     navigate('/checkout');
   };
 
-  const images = [product.image, product.hoverImage || product.image, product.image];
+  const images = [
+    product.image_url, 
+    product.hover_image_url || product.image_url, 
+    product.image_url
+  ];
 
   return (
     <div className="bg-background min-h-screen pb-20">
@@ -180,13 +219,13 @@ export default function ProductDetail() {
               <div className="flex items-center gap-4">
                 <div className="flex items-center text-yellow-500">
                   {[1,2,3,4,5].map(i => <Star key={i} className="h-4 w-4 fill-current" />)}
-                  <span className="ml-2 text-sm font-bold text-primary">4.9</span>
+                  <span className="ml-2 text-sm font-bold text-primary">{product.rating || 5.0}</span>
                 </div>
                 <Separator orientation="vertical" className="h-4" />
-                <span className="text-sm text-muted-foreground">124 Reviews</span>
+                <span className="text-sm text-muted-foreground">{product.reviews_count || 0} Reviews</span>
                 <Separator orientation="vertical" className="h-4" />
                 <span className="text-sm text-success flex items-center gap-1 font-medium">
-                  <ShieldCheck className="h-4 w-4" /> In Stock
+                  <ShieldCheck className="h-4 w-4" /> {product.inventory_count > 0 ? 'In Stock' : 'Out of Stock'}
                 </span>
               </div>
             </div>
@@ -199,15 +238,6 @@ export default function ProductDetail() {
             <p className="text-lg text-muted-foreground leading-relaxed mb-8">
               {product.description}
             </p>
-
-            <ul className="space-y-3 mb-10">
-              {product.features?.map((feature, i) => (
-                <li key={i} className="flex items-center gap-3 text-sm text-primary font-medium">
-                  <Flower className="h-4 w-4 text-secondary" />
-                  {feature}
-                </li>
-              ))}
-            </ul>
 
             <div className="flex flex-col sm:flex-row gap-4 mb-10">
               <div className="flex items-center border border-input rounded-full px-4 h-14 bg-background">
