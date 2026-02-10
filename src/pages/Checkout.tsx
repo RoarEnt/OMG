@@ -241,23 +241,29 @@ export default function Checkout() {
                         </FormItem>
                       )}
                     />
-                  <FormField
-                    control={form.control}
-                    name="deliveryTime"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Time Slot</FormLabel>
-                        <FormControl>
-                          <select {...field} className="w-full h-12 rounded-md border border-input bg-background px-3 text-sm focus:ring-1 focus:ring-secondary outline-none">
-                            <option value="morning">Morning (09:00 - 12:00)</option>
-                            <option value="afternoon">Afternoon (13:00 - 17:00)</option>
-                            <option value="evening">Evening (18:00 - 21:00)</option>
-                            <option value="midnight">Midnight Surprise (00:00)</option>
-                          </select>
-                        </FormControl>
-                      </FormItem>
-                    )}
-                  />
+                    <FormField
+                      control={form.control}
+                      name="deliveryTime"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Time Slot</FormLabel>
+                          <FormControl>
+                            {deliveryOption === 'midnight' ? (
+                              <div className="w-full h-12 rounded-md border border-input bg-muted px-3 flex items-center text-sm">
+                                <Moon className="h-4 w-4 mr-2 text-primary" />
+                                <span className="font-semibold">Midnight Surprise (00:00)</span>
+                              </div>
+                            ) : (
+                              <select {...field} className="w-full h-12 rounded-md border border-input bg-background px-3 text-sm focus:ring-1 focus:ring-secondary outline-none">
+                                <option value="morning">Morning (09:00 - 12:00)</option>
+                                <option value="afternoon">Afternoon (13:00 - 17:00)</option>
+                                <option value="evening">Evening (18:00 - 21:00)</option>
+                              </select>
+                            )}
+                          </FormControl>
+                        </FormItem>
+                      )}
+                    />
                   </div>
                 )}
               </section>

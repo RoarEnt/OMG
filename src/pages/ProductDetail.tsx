@@ -1,6 +1,6 @@
 import { formatINR } from "@/lib/currency";
 import { cn } from "@/lib/utils";
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { 
   Star, 
@@ -20,17 +20,79 @@ import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { mockProducts } from '@/data/mockProducts';
 import { useCart } from '@/contexts/CartContext';
+import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
+import { addToWishlist, removeFromWishlist, isInWishlist } from '@/db/api';
 
 export default function ProductDetail() {
   const { slug } = useParams();
   const navigate = useNavigate();
   const { addToCart } = useCart();
+  const { isAuthenticated } = useAuth();
   const { toast } = useToast();
   const [quantity, setQuantity] = useState(1);
   const [activeImage, setActiveImage] = useState(0);
+  const [inWishlist, setInWishlist] = useState(false);
+  const [wishlistLoading, setWishlistLoading] = useState(false);
 
   const product = mockProducts.find(p => p.slug === slug);
+
+  useEffect(() => {
+    if (product && isAuthenticated) {
+      checkWishlistStatus();
+    }
+  }, [product, isAuthenticated]);
+
+  const checkWishlistStatus = async () => {
+    if (!product) return;
+    try {
+      const status = await isInWishlist(product.id);
+      setInWishlist(status);
+    } catch (error) {
+      console.error('Error checking wishlist:', error);
+    }
+  };
+
+  const handleWishlistToggle = async () => {
+    if (!isAuthenticated) {
+      toast({
+        title: "Login Required",
+        description: "Please login to add items to your wishlist.",
+        variant: "destructive",
+      });
+      navigate('/login', { state: { from: location } });
+      return;
+    }
+
+    if (!product) return;
+
+    setWishlistLoading(true);
+    try {
+      if (inWishlist) {
+        await removeFromWishlist(product.id);
+        setInWishlist(false);
+        toast({
+          title: "Removed from Wishlist",
+          description: `${product.name} has been removed from your wishlist.`,
+        });
+      } else {
+        await addToWishlist(product.id);
+        setInWishlist(true);
+        toast({
+          title: "Added to Wishlist",
+          description: `${product.name} has been added to your wishlist.`,
+        });
+      }
+    } catch (error: any) {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to update wishlist.",
+        variant: "destructive",
+      });
+    } finally {
+      setWishlistLoading(false);
+    }
+  };
 
   if (!product) {
     return (
@@ -80,9 +142,14 @@ export default function ProductDetail() {
               <Button 
                 variant="ghost" 
                 size="icon" 
-                className="absolute top-4 right-4 bg-white/80 backdrop-blur rounded-full hover:bg-white"
+                className={cn(
+                  "absolute top-4 right-4 backdrop-blur rounded-full hover:bg-white transition-colors",
+                  inWishlist ? "bg-secondary text-white hover:bg-secondary/90" : "bg-white/80"
+                )}
+                onClick={handleWishlistToggle}
+                disabled={wishlistLoading}
               >
-                <Heart className="h-5 w-5" />
+                <Heart className={cn("h-5 w-5", inWishlist && "fill-current")} />
               </Button>
             </div>
             <div className="grid grid-cols-3 gap-4">
