@@ -1,32 +1,46 @@
 # Task: OMG (Oh My Gudness) Luxury Gifting E-commerce Website
 
 ## Plan
-- [x] Step 1-12: Previous implementations completed
-- [x] Step 13: Functionality Enhancements (search, wishlist, profile navigation, form validation)
-- [x] Step 14: Comprehensive UI/UX Improvements
-  - [x] Replaced Twitter with YouTube icon in Footer
-  - [x] Added Newsletter subscription section in Footer
-  - [x] Added pipeline (|) separators between category navigation items
-  - [x] Updated Checkout page with Midnight Surprise delivery option
-  - [x] Hide date selection for same-day delivery in Checkout
-  - [x] Updated all form placeholders (Enter your name, email, mobile, address)
-  - [x] Created Delivery Info page with detailed delivery information
-  - [x] Created FAQ page with comprehensive Q&A
-  - [x] Made Delivery Info and FAQ links functional in Footer
-  - [x] Added Gallery section to Home page with 6 luxury floral images
-  - [ ] Add Buy Now button to Product Detail page
-  - [ ] Make products wishlist-able with heart icon functionality
-  - [ ] Change Quick View delivery options background from grey to white
-  - [ ] Add background images to all category pages (Bloom's, Love's, Celebration's, Customisation's)
-  - [ ] Remove black shadows/overlays from category pages for fresh look
+- [x] Step 1-13: Previous implementations completed
+- [x] Step 14: Comprehensive UI/UX Improvements (Newsletter, FAQ, Gallery, etc.)
+- [x] Step 15: Navigation and Collection Updates
+  - [x] Added "Oh My Signature's" to global navigation menu
+  - [x] Updated Navbar with new category (replaced "Oh My Feel's" with "Oh My Signature's")
+  - [x] Updated Footer quick links with "Oh My Signature's"
+  - [x] Updated Products page categories array
+  - [x] Updated Home page category cards
+  - [x] Added "Surprise Events" link to Footer for event services
+- [x] Step 16: Product Quick View Enhancements
+  - [x] Added "Buy Now" button alongside "Add to Shopping Bag" in ProductDetail page
+  - [x] Changed delivery option backgrounds from grey (bg-accent/20) to white (bg-white)
+  - [x] Replaced all "Oh My Feel's" references with "Oh My Signature's"
+- [x] Step 17: Checkout Page Midnight Surprise Enhancement
+  - [x] Added handler to set "midnight" as default time slot when Midnight Surprise is selected
+  - [x] Date selector remains active and selectable for all delivery options
+  - [x] Implemented handleDeliveryOptionChange function
+- [x] Step 18: Collection Page Banner Images
+  - [x] Added banner image for "Oh My Bloom's" (flower shop interior)
+  - [x] Added banner image for "Oh My Love's" (gift hamper packaging)
+  - [x] Added banner image for "Oh My Signature's" (signature collection)
+  - [x] Added banner image for "Oh My Celebration's" (celebration flowers)
+  - [x] Added banner image for "Oh My Customisation's" (custom floral workshop)
+  - [x] Implemented conditional rendering based on category
+  - [x] Removed black overlays, using minimal white overlay (bg-white/20) for fresh look
+  - [x] Added drop shadows to text for readability
 
 ## Notes
-- **Social Media**: Instagram, Facebook, YouTube (replaced Twitter)
-- **Newsletter**: Email subscription form in footer with toast notification
-- **Delivery Options**: Same-Day, Scheduled, Midnight Surprise (3 options)
-- **Same-Day Delivery**: Date picker hidden, only time slot shown
-- **Form Placeholders**: All updated to "Enter your..." format
-- **Customer Care Pages**: Delivery Info and FAQ now functional with dedicated pages
-- **Gallery**: 6-image grid layout with hover effects and luxury shadows
-- **Category Navigation**: Pipeline separators added between items
-- **Checkout Improvements**: Midnight Surprise option, conditional date field, updated placeholders
+- **Navigation Structure**: "Oh My Signature's" replaces "Oh My Feel's" in main navigation
+- **Surprise Events**: Moved to Footer as separate link, not in main category navigation
+- **Category Slug**: signature-collection
+- **Buy Now Functionality**: Adds product to cart and navigates directly to checkout
+- **Delivery Options**: White backgrounds for clean, elegant appearance
+- **Midnight Surprise**: Automatically sets midnight time slot when selected
+- **Collection Banners**: Each category has unique banner image with relevant theme
+- **Banner Overlay**: Minimal white overlay (20% opacity) for fresh, clean look
+- **Text Readability**: Drop shadows on banner text instead of dark overlays
+- **Banner Images**:
+  - Bloom's: Luxury flower shop interior
+  - Love's: Premium gift hamper packaging
+  - Signature's: Exclusive signature collection
+  - Celebration's: Party flowers and celebrations
+  - Customisation's: Custom floral design workshop

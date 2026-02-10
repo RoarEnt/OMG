@@ -16,7 +16,7 @@ import { useCart } from '@/contexts/CartContext';
 const navItems = [
   { name: "Oh My Bloom's", href: '/products?category=flower-arrangements' },
   { name: "Oh My Love's", href: '/products?category=gift-hampers' },
-  { name: "Oh My Feel's", href: '/surprise-services' },
+  { name: "Oh My Signature's", href: '/products?category=signature-collection' },
   { name: "Oh My Celebration's", href: '/products?category=occasions' },
   { name: "Oh My Customisation's", href: '/products?category=custom-orders' },
 ];

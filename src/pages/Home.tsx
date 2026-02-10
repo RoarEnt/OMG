@@ -120,9 +120,9 @@ export default function Home() {
               link="/products?category=occasions" 
             />
             <CategoryCard 
-              title="Oh My Feel's" 
+              title="Oh My Signature's" 
               image="https://miaoda-site-img.s3cdn.medo.dev/images/KLing_03fde315-7935-4968-98e6-d7b417bd3057.jpg" 
-              link="/surprise-services" 
+              link="/products?category=signature-collection" 
             />
           </div>
         </div>

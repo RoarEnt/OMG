@@ -49,6 +49,11 @@ export default function ProductDetail() {
     });
   };
 
+  const handleBuyNow = () => {
+    addToCart(product, quantity);
+    navigate('/checkout');
+  };
+
   const images = [product.image, product.hoverImage || product.image, product.image];
 
   return (
@@ -153,22 +158,33 @@ export default function ProductDetail() {
                   <Plus className="h-4 w-4" />
                 </button>
               </div>
-              <Button 
-                size="lg" 
-                variant="secondary" className="flex-1 h-14 rounded-full text-lg font-bold"
-                onClick={handleAddToCart}
-              >
-                Add to Shopping Bag
-              </Button>
+              <div className="flex gap-4">
+                <Button 
+                  size="lg" 
+                  variant="secondary" 
+                  className="flex-1 h-14 rounded-full text-lg font-bold"
+                  onClick={handleAddToCart}
+                >
+                  Add to Shopping Bag
+                </Button>
+                <Button 
+                  size="lg" 
+                  variant="default" 
+                  className="flex-1 h-14 rounded-full text-lg font-bold bg-primary text-white hover:bg-primary/90"
+                  onClick={handleBuyNow}
+                >
+                  Buy Now
+                </Button>
+              </div>
             </div>
 
             <div className="grid grid-cols-2 gap-4 mb-10">
-              <div className="p-4 rounded-xl border bg-accent/20 flex flex-col items-center text-center gap-2">
+              <div className="p-4 rounded-xl border bg-white flex flex-col items-center text-center gap-2">
                 <Truck className="h-6 w-6 text-primary" />
                 <span className="text-xs font-bold uppercase tracking-wider">Same Day Delivery</span>
                 <span className="text-[10px] text-muted-foreground">Orders before 1PM</span>
               </div>
-              <div className="p-4 rounded-xl border bg-accent/20 flex flex-col items-center text-center gap-2">
+              <div className="p-4 rounded-xl border bg-white flex flex-col items-center text-center gap-2">
                 <Calendar className="h-6 w-6 text-primary" />
                 <span className="text-xs font-bold uppercase tracking-wider">Scheduled Slots</span>
                 <span className="text-[10px] text-muted-foreground">Pick your time</span>

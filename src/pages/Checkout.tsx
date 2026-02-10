@@ -41,6 +41,14 @@ export default function Checkout() {
     },
   });
 
+  // Update time slot when delivery option changes
+  const handleDeliveryOptionChange = (value: string) => {
+    setDeliveryOption(value);
+    if (value === 'midnight') {
+      form.setValue('deliveryTime', 'midnight');
+    }
+  };
+
   const onSubmit = (data: any) => {
     console.log('Order submitted:', data);
     setIsSuccess(true);
@@ -167,7 +175,7 @@ export default function Checkout() {
                           <RadioGroup
                             onValueChange={(value) => {
                               field.onChange(value);
-                              setDeliveryOption(value);
+                              handleDeliveryOptionChange(value);
                             }}
                             defaultValue={field.value}
                             className="grid grid-cols-1 md:grid-cols-3 gap-4"

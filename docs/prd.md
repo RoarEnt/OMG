@@ -25,11 +25,13 @@
 ### 3.2 Category Navigation Bar
 - Position: Below main header
 - Categories:
-  - Flowers
-  - Hampers
-  - Events and Surprise
-  - Occasions
-  - Custom Orders
+  - All
+  - Oh My Bloom's
+  - Oh My Love's
+  - Oh My Celebration's
+  - Oh My Customisation's
+  - Oh My Signature's (new addition)
+- Style: All category buttons must maintain consistent styling
 
 ### 3.3 User Profile Icon
 - Location: Top-right corner of header
@@ -58,6 +60,7 @@
 - Same-day delivery
 - Scheduled delivery
 - Specific time slots
+- Midnight Surprise: Default time slot pre-selected to Midnight, with date selector remaining active and user-selectable
 
 ### 5.4 Service Coverage
 - Specific cities
@@ -66,29 +69,52 @@
 ### 5.5 Surprise Event Services
 - Special event planning and coordination services
 
-## 6. Design Requirements
-### 6.1 Color Theme
+## 6. Product Quick View Page
+### 6.1 Action Buttons
+- Add to Shipping Bag button (existing)
+- Buy Now button (new addition)
+- Both buttons should be displayed together with consistent styling
+
+### 6.2 Delivery Option Buttons
+- Same Day Delivery button: Background color changed from grey to white
+- Schedule Slot button: Background color changed from grey to white
+
+### 6.3 Text Updates
+- Replace all instances of Oh My Feel's with Oh My Signature's throughout the quick view page
+
+## 7. Collection Pages
+### 7.1 Banner Images
+- Add prominent banner images to the top of the following collection pages:
+  - Oh My Bloom's
+  - Oh My Love's
+  - Oh My Celebration's
+  - Oh My Customisation's
+- Banner style: Similar to the existing banner on Oh My Feel's page
+- Requirement: Each banner image must be relevant to its respective collection's theme
+
+## 8. Design Requirements
+### 8.1 Color Theme
 - Primary colors: Black and Gold
 - Accent color (optional): Deep Royal Blue
 - Gold usage: Highlights, buttons, borders, and icons
 - Background: White with premium contrast
 
-### 6.2 Visual Style
+### 8.2 Visual Style
 - Luxury, premium, modern aesthetic
 - Elegant typography and spacing
 - Smooth hover effects and transitions
 - Clean, modern layout
 
-### 6.3 Responsive Design
+### 8.3 Responsive Design
 - Fully responsive for desktop and mobile
 - Consistent styling across all pages
 
-## 7. Feature Removal
+## 9. Feature Removal
 - Completely remove Plant feature:
   - Remove from UI, navigation, sections, routes, and data
   - Ensure no broken links or console errors
 
-## 8. Technical Requirements
+## 10. Technical Requirements
 - Maintain all existing functionality except removed features
 - Clean, modular, and reusable code
 - Follow modern UI/UX and accessibility standards

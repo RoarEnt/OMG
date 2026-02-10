@@ -16,6 +16,7 @@ const categories = [
   { name: 'All', slug: 'all' },
   { name: "Oh My Bloom's", slug: 'flower-arrangements' },
   { name: "Oh My Love's", slug: 'gift-hampers' },
+  { name: "Oh My Signature's", slug: 'signature-collection' },
   { name: "Oh My Celebration's", slug: 'occasions' },
   { name: "Oh My Customisation's", slug: 'custom-orders' },
 ];
@@ -42,22 +43,79 @@ export default function Products() {
 
   const categoryName = categories.find(c => c.slug === currentCategory)?.name || 'All Products';
 
+  // Category banner configurations
+  const categoryBanners: Record<string, { image: string; title: string; description: string }> = {
+    'flower-arrangements': {
+      image: 'https://miaoda-site-img.s3cdn.medo.dev/images/KLing_39a052aa-4054-4588-bf17-098a96cfcd2b.jpg',
+      title: "Oh My Bloom's",
+      description: 'Exquisite floral arrangements crafted by master florists, bringing nature\'s beauty to your special moments.'
+    },
+    'gift-hampers': {
+      image: 'https://miaoda-site-img.s3cdn.medo.dev/images/KLing_032564d4-e9a3-41be-b09c-95d6ef79e302.jpg',
+      title: "Oh My Love's",
+      description: 'Curated luxury hampers filled with premium selections, perfect for expressing your heartfelt sentiments.'
+    },
+    'signature-collection': {
+      image: 'https://miaoda-site-img.s3cdn.medo.dev/images/KLing_6d766290-f70a-4d60-98fe-4aeb18ce0016.jpg',
+      title: "Oh My Signature's",
+      description: 'Our exclusive signature collection featuring unique designs and rare blooms for the most discerning tastes.'
+    },
+    'occasions': {
+      image: 'https://miaoda-site-img.s3cdn.medo.dev/images/KLing_aa54fb7e-093c-4976-a8af-1fb7321d319e.jpg',
+      title: "Oh My Celebration's",
+      description: 'Celebrate life\'s precious moments with our specially designed arrangements for every occasion.'
+    },
+    'custom-orders': {
+      image: 'https://miaoda-site-img.s3cdn.medo.dev/images/KLing_26925607-4fb5-4fb4-a799-290bffb93e88.jpg',
+      title: "Oh My Customisation's",
+      description: 'Bespoke floral designs tailored to your vision, creating one-of-a-kind arrangements just for you.'
+    }
+  };
+
+  const currentBanner = categoryBanners[currentCategory];
+
   return (
     <div className="min-h-screen bg-white">
-      {/* Header */}
-      <div className="bg-primary py-24 text-white relative overflow-hidden">
-        <div className="container relative z-10 text-center space-y-6">
-          <div className="flex items-center justify-center gap-2 text-secondary/90 text-base font-medium uppercase tracking-[0.2em]">
-            <Link to="/" className="hover:text-secondary transition-colors">Home</Link>
-            <ChevronRight className="h-4 w-4" />
-            <span>Shop</span>
+      {/* Header with Category Banner */}
+      {currentBanner ? (
+        <div className="relative h-[60vh] flex items-center justify-center overflow-hidden">
+          <div className="absolute inset-0">
+            <img 
+              src={currentBanner.image} 
+              alt={currentBanner.title} 
+              className="w-full h-full object-cover" 
+            />
+            <div className="absolute inset-0 bg-white/20" />
           </div>
-          <h1 className="text-6xl md:text-7xl font-bold tracking-tight">{categoryName}</h1>
-          <p className="text-xl text-white/80 max-w-2xl mx-auto leading-relaxed">
-            Discover our curated selection of premium floral designs and gifts, crafted with passion and precision.
-          </p>
+          <div className="container relative z-10 text-center">
+            <div className="flex items-center justify-center gap-2 text-primary/80 text-base font-medium uppercase tracking-[0.2em] mb-6">
+              <Link to="/" className="hover:text-secondary transition-colors">Home</Link>
+              <ChevronRight className="h-4 w-4" />
+              <span>Shop</span>
+            </div>
+            <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-white mb-6 drop-shadow-lg">
+              {currentBanner.title}
+            </h1>
+            <p className="text-xl text-white/95 max-w-2xl mx-auto leading-relaxed drop-shadow-md">
+              {currentBanner.description}
+            </p>
+          </div>
         </div>
-      </div>
+      ) : (
+        <div className="bg-primary py-24 text-white relative overflow-hidden">
+          <div className="container relative z-10 text-center space-y-6">
+            <div className="flex items-center justify-center gap-2 text-secondary/90 text-base font-medium uppercase tracking-[0.2em]">
+              <Link to="/" className="hover:text-secondary transition-colors">Home</Link>
+              <ChevronRight className="h-4 w-4" />
+              <span>Shop</span>
+            </div>
+            <h1 className="text-6xl md:text-7xl font-bold tracking-tight">{categoryName}</h1>
+            <p className="text-xl text-white/80 max-w-2xl mx-auto leading-relaxed">
+              Discover our curated selection of premium floral designs and gifts, crafted with passion and precision.
+            </p>
+          </div>
+        </div>
+      )}
 
       <div className="container py-16">
         {/* Toolbar */}

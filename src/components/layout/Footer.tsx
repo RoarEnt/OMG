@@ -70,8 +70,9 @@ export default function Footer() {
             <li><Link to="/products" className="hover:text-secondary transition-colors">Shop Collection's</Link></li>
             <li><Link to="/products?category=flower-arrangements" className="hover:text-secondary transition-colors">Oh My Bloom's</Link></li>
             <li><Link to="/products?category=gift-hampers" className="hover:text-secondary transition-colors">Oh My Love's</Link></li>
+            <li><Link to="/products?category=signature-collection" className="hover:text-secondary transition-colors">Oh My Signature's</Link></li>
             <li><Link to="/products?category=occasions" className="hover:text-secondary transition-colors">Oh My Celebration's</Link></li>
-            <li><Link to="/surprise-services" className="hover:text-secondary transition-colors">Oh My Feel's</Link></li>
+            <li><Link to="/surprise-services" className="hover:text-secondary transition-colors">Surprise Events</Link></li>
           </ul>
         </div>
 
